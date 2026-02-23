@@ -1,0 +1,108 @@
+<%- partial('_components/post/post_header', {
+    data: {
+        on: true,
+        type: 'img'
+    }
+}) %>
+
+<div id="archives">
+
+    <!-- 获取所有文章并按发布时间降序排序（最新文章在前） -->
+    <% let allPosts = site.posts.sort('date', -1); %>
+
+    <!-- 手动按年份分组（格式：YYYY） -->
+    <% let postsByYear = allPosts.reduce((acc, post) => {
+        const year = post.date.format('YYYY');
+        acc[year] = acc[year] || [];
+        acc[year].push(post);
+        return acc;
+    }, {}); %>
+
+    <!-- 遍历年份（降序排列：2035 → 2024 → ...） -->
+    <% Object.keys(postsByYear).sort().reverse().forEach(year => { %>
+        <div class="archive-year">
+            <div class="archive-year-title"><%= year %>  发布<%= postsByYear[year].length %>篇文章</div>
+
+            <!-- 手动按月份分组（格式：MM） -->
+            <% let postsByMonth = postsByYear[year].reduce((acc, post) => {
+                    const month = post.date.format('MM').replace('0', '');
+                    acc[month] = acc[month] || [];
+                    acc[month].push(post);
+                    return acc;
+                }, {}); %>
+
+            <!-- 遍历月份（降序排列：12月 → 11月 → ...） -->
+            <% Object.keys(postsByMonth).sort().reverse().forEach(month => { %>
+                <div class="archive-month">
+                    <div class="archive-month-title">
+                        <%= year %>年<%= month %>月 共计<%= postsByMonth[month].length %>篇文章
+                    </div>
+
+                    <!-- 列出当月文章（已按时间降序排列） -->
+                    <div class="archive-posts">
+                        <% postsByMonth[month].forEach(post => { %>
+                            <div class="blog_commend">
+                                <div class="blog_commend_inner">
+                                    <a href="<%= url_for(post.path) %>" class="blog_commend_a">
+                                        <img class="blog_commend_img" src="<%= getRandomImg() %>" alt=""/>
+                                        <div class="blog_commend_img_mask"></div>
+                                    </a>
+                                    <div class="blog_title_div">
+                                        <a class="blog_title_a" href="<%= url_for(post.path) %>">
+                                            <div class="blog_title_value">
+                                                <%= post.title.length > 10 ? post.title.slice(0, 10) + '...' : post.title %>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="blog_summary_div">
+                                        <a class="blog_summary_a" href="<%= url_for(post.path) %>">
+                                            <div class="blog_summary_value">
+                                                <% if (post.excerpt) {
+                                                    let post_excerpt = post.excerpt.replace(/<[^>]*>/g, '')
+                                                %>
+                                                <%= post_excerpt.length > 35 ? post_excerpt.slice(0, 35) + '...' : post_excerpt %>
+                                                <!-- 过滤摘要中的HTML标签 -->
+                                                <% } else {
+                                                    let post_content = post.content.replace(/<[^>]*>/g, '')
+                                                %>
+                                                <%= post_content.length > 35 ? post_content.slice(0, 35) + '...' : post_content %>
+                                                <!-- 过滤正文HTML并截取 -->
+                                                <% } %>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <!-- blog post tags -->
+                                    <% if(post.tags.length > 0 || post.categories.length > 0){ %>
+                                        <div class="blog_tag">
+                                            <% if(post.tags.length > 0){ %>
+                                                <div class="blog-tag-group">
+                                                    <i class="icon tags blog-tag-icon"></i>
+                                                    <% post.tags.each((tag,index)=>{ if(index<2){%>
+                                                        <span class="blog-tag-item">
+                    <a href="<%= url_for(tag.path) %>"><%= tag.name %></a>
+                  </span>
+                                                    <% }}) %>
+                                                </div>
+                                            <% } %>
+                                            <% if(post.categories.length > 0){ %>
+                                                <div class="blog-category-group">
+                                                    <i class="icon folder open blog-category-icon"></i>
+                                                    <% post.categories.each((category,index)=>{ if(index<2){ %>
+                                                        <span class="blog-category-item">
+                    <a href="<%= url_for(category.path) %>"><%= category.name %></a>
+                  </span>
+                                                    <% }}) %>
+                                                </div>
+                                            <% } %>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    <% }) %>
+
+</div>

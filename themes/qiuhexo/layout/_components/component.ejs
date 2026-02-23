@@ -1,0 +1,16 @@
+<!-- themes/your-theme/layout/_partial/my-component.ejs -->
+<!--在这个组件中，title 和 content 是传入的变量，用于动态显示卡片的标题和内容。-->
+
+
+<!--        partial 函数的第一个参数是组件文件的名称（不包含 .ejs 扩展名），第二个参数是一个对象，包含了要传递给组件的变量。-->
+<!-- 组件的使用 -->
+<%- /*partial('_components/component', {
+    title: '这是卡片标题',
+    content: '这是卡片的详细内容。'
+}) */%>
+
+
+<div class="card">
+    <h2><%= title %></h2>
+    <p><%= content %></p>
+</div>

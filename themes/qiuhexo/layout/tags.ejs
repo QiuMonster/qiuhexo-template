@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= page.title %></title>
+</head>
+<body>
+
+<%- partial('_components/index_header') %>
+
+<div id="tags" style="margin-top: 60px;min-height: 800px;">
+    <!-- 获取所有标签并按文章数量降序排序 -->
+    <% let allTags = site.tags.sort('length', -1); %>
+
+    <%- partial('_components/category_tag_btn', {categories: allTags}) %>
+
+</div>
+
+</body>
+</html>

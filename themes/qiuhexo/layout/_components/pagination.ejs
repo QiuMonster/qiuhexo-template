@@ -1,0 +1,276 @@
+<%
+// 分页核心参数（Hexo 自动注入）
+const currentPage = page.current;    // 当前页码（从 1 开始）
+const totalPages = page.total;       // 总页数
+const maxVisible = 10;               // 中间显示的最大页码数
+
+// 计算页码显示范围（当页数较少时显示全部页码）
+let start = 1;
+let end = totalPages;
+
+// 当页数较多时，确保当前页居中
+if (totalPages > maxVisible) {
+    start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+    end = Math.min(totalPages, start + maxVisible - 1);
+    
+    // 动态调整起始位置（解决末尾页码不足的情况）
+    if (end - start + 1 < maxVisible && start > 1) {
+        start = Math.max(1, totalPages - maxVisible + 1);
+        end = totalPages;
+    }
+}
+
+// 辅助函数：生成正确的分页路径
+function getPageUrl(pageNum) {
+    // 首页路径为根目录（/），其他页码路径为 /page/2/、/page/3/ 等
+    return pageNum === 1 ? '/' : `/page/${pageNum}/`;
+}
+%>
+
+<% if (totalPages > 1) { %>  <!-- 仅当总页数 >1 时显示分页 -->
+<nav class="pagination">
+    <!-- 上一页 -->
+    <% if (page.prev) { %>
+        <a href="<%= url_for(getPageUrl(currentPage - 1)) %>" class="page-item prev" aria-label="上一页">
+            <span>上一页</span>
+        </a>
+    <% } else { %>
+        <span class="page-item prev disabled" aria-disabled="true">上一页</span>
+    <% } %>
+
+    <!-- 首页（总页数较多时显示） -->
+    <% if (start > 1) { %>
+        <a href="<%= url_for('/') %>" class="page-item">1</a>  <!-- 首页路径固定为 / -->
+        <% if (start > 2) { %>  <!-- 中间省略号 -->
+        <span class="page-item ellipsis">...</span>
+        <% } %>
+    <% } %>
+
+    <!-- 中间动态页码 -->
+    <% for (let i = start; i <= end; i++) { %>
+        <% 
+            const pageUrl = i === 1 ? '/' : `/page/${i}/`;  // 显式拼接 page/ 路径
+        %>
+        <% if (i === currentPage) { %>
+            <span class="page-item current" aria-current="page"><%= i %></span>
+        <% } else { %>
+            <a href="<%= url_for(pageUrl) %>" class="page-item"><%= i %></a>
+        <% } %>
+    <% } %>
+
+    <!-- 末页（总页数较多时显示） -->
+    <% if (end < totalPages) { %>
+        <% if (end < totalPages - 1) { %>  <!-- 中间省略号 -->
+        <span class="page-item ellipsis">...</span>
+        <% } %>
+        <a href="<%= url_for(getPageUrl(totalPages)) %>" class="page-item"><%= totalPages %></a>
+    <% } %>
+
+    <!-- 下一页 -->
+    <% if (page.next) { %>
+        <a href="<%= url_for(getPageUrl(currentPage + 1)) %>" class="page-item next" aria-label="下一页">
+            <span>下一页</span>
+        </a>
+    <% } else { %>
+        <span class="page-item next disabled" aria-disabled="true">下一页</span>
+    <% } %>
+</nav>
+<% } %>
+
+<!--<style>-->
+<!--    /* 样式与之前保持一致，新增对 page/ 路径的视觉验证 */-->
+<!--    .pagination {-->
+<!--        /* ...（保持原样式） */-->
+<!--    }-->
+
+<!--    /* 可选：添加路径提示样式（调试用） */-->
+<!--    .page-item::after {-->
+<!--        content: ` (${getPageUrl(i)})`;  /* 仅调试时开启，生产环境删除 */-->
+<!--        font-size: 0.75rem;-->
+<!--        color: #9ca3af;-->
+<!--        margin-left: 0.25rem;-->
+<!--    }-->
+<!--</style>-->
+
+
+<style>
+    .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 2rem 1rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+    }
+
+    /* 亮色模式样式 */
+    .page-item {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 3rem;
+        height: 3rem;
+        padding: 0 1rem;
+        border-radius: 0.625rem;
+        text-decoration: none;
+        color: #374151;
+        background: white;
+        border: 1px solid #e5e7eb;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-size: 0.875rem;
+        font-weight: 500;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .page-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .page-item:hover:not(.current, .disabled)::before {
+        left: 100%;
+    }
+
+    .page-item:hover:not(.current, .disabled) {
+        background: #f9fafb;
+        color: #2563eb;
+        border-color: #93c5fd;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        transform: translateY(-2px);
+    }
+
+    .page-item.current {
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: white;
+        border-color: #2563eb;
+        font-weight: 600;
+        box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4), 0 4px 6px -2px rgba(37, 99, 235, 0.2);
+        transform: translateY(-1px);
+    }
+
+    .page-item.disabled {
+        color: #9ca3af;
+        background: #f8f9fa;
+        border-color: #e5e7eb;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .page-item.ellipsis {
+        border: none;
+        background: transparent;
+        color: #6b7280;
+        cursor: default;
+        box-shadow: none;
+        transform: none;
+        font-size: 1rem;
+        font-weight: 400;
+    }
+
+    .page-item.prev, .page-item.next {
+        min-width: 6rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    /* 暗色模式样式 */
+    /* 提高选择器优先级，确保暗色模式样式能够覆盖亮色模式 */
+   html.dark-theme .pagination .page-item {
+        color: #e5e7eb !important;
+        background: #1f2937 !important;
+        border: 1px solid #374151 !important;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px 0 rgba(0, 0, 0, 0.2) !important;
+    }
+
+    html.dark-theme .pagination .page-item::before {
+        background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent) !important;
+    }
+
+    html.dark-theme .pagination .page-item:hover:not(.current, .disabled) {
+        background: #374151 !important;
+        color: #60a5fa !important;
+        border-color: #4f46e5 !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    html.dark-theme .pagination .page-item.current {
+        background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+        color: white !important;
+        border-color: #3b82f6 !important;
+        box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4), 0 4px 6px -2px rgba(59, 130, 246, 0.2) !important;
+    }
+
+    html.dark-theme .pagination .page-item.disabled {
+        color: #6b7280 !important;
+        background: #111827 !important;
+        border-color: #374151 !important;
+    }
+
+    html.dark-theme .pagination .page-item.ellipsis {
+        color: #9ca3af !important;
+        background: transparent !important;
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 640px) {
+        .pagination {
+            gap: 0.5rem;
+            padding: 1.5rem 0.5rem;
+        }
+
+        .page-item {
+            min-width: 2.5rem;
+            height: 2.5rem;
+            padding: 0 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .page-item.prev, .page-item.next {
+            min-width: 5rem;
+            font-size: 0.8rem;
+        }
+
+        /* 移动端显示全部页码（如果页数较少） */
+        .page-item {
+            display: inline-flex !important;
+        }
+    }
+
+    /* 动画效果 */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .pagination {
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    /* 响应式调整 */
+    @media (max-width: 768px) {
+        .pagination {
+            gap: 0.5rem;
+        }
+
+        .page-item {
+            min-width: 2.75rem;
+            height: 2.75rem;
+        }
+    }
+</style>

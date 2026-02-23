@@ -1,0 +1,260 @@
+<%
+// console.log('site.siteImages:',site.siteImages)
+// 获取 source/video 目录下的所有静态文件
+const videoFiles = site.videos
+// console.log('site.siteImages:',site.videos)
+
+// 随机选择一个视频（处理空数组情况）
+let randomVideo = videoFiles.length > 0
+        ? videoFiles[Math.floor(Math.random() * videoFiles.length)]
+        : null;
+
+const siteImages = site.siteImages
+// console.log('site.siteImages:',site.videos)
+
+// 随机选择一个视频（处理空数组情况）
+let randomImg = siteImages.length > 0
+        ? siteImages[Math.floor(Math.random() * siteImages.length)]
+        : null;
+%>
+
+
+
+
+    <style>
+        /* 父容器样式 */
+        .video-container {
+            position: relative;
+            /*max-width: 800px;*/
+            /*margin: 2rem auto;*/
+            cursor: pointer; /* 提示可点击 */
+        }
+
+        /* 视频样式 */
+        #bgVideo {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            backdrop-filter: saturate(100%) blur(100px) opacity(100%);
+            background: rgba(0,0,0,.2);
+        }
+
+        /* 状态提示文字（覆盖在视频上） */
+        .status-tip {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(0,0,0,0.8);
+            pointer-events: none; /* 允许点击穿透到父容器 */
+        }
+    </style>
+<!-- 父容器（点击区域） -->
+<div class="video-container" id="videoParent">
+    <!-- 视频元素（自动静音播放） -->
+    <video id="bgVideo" autoplay muted playsinline>
+        <!-- 测试视频源（可替换为你的视频地址） -->
+        <source src="<%= url_for(randomVideo) %>" type="video/mp4">
+        你的浏览器不支持 video 标签。
+    </video>
+    <!-- 状态提示文字 -->
+    <div class="status-tip" id="statusTip">静音中</div>
+</div>
+
+<script>
+    // 1. 获取元素引用
+    const videoParent = document.getElementById('videoParent'); // 父容器
+    const bgVideo = document.getElementById('bgVideo'); // 视频元素
+    const statusTip = document.getElementById('statusTip'); // 状态提示
+
+    // 2. 页面加载时：视频自动静音播放（已通过 HTML 属性 `muted` 和 `autoplay` 实现）
+    // 验证自动播放是否生效（部分浏览器可能因策略阻止，需静音）
+    bgVideo.play().catch(err => {
+        console.error('自动播放被阻止（需检查静音状态或用户交互）:', err);
+    });
+
+    // 3. 点击父容器时：切换视频声音状态
+    videoParent.addEventListener('click', () => {
+        if (bgVideo.muted) {
+            bgVideo.volume = 0;
+            bgVideo.muted = false;
+            // 渐变到最大音量（0.5秒）
+            const fadeIn = setInterval(() => {
+                bgVideo.volume = Math.min(bgVideo.volume + 0.1, 1);
+                if (bgVideo.volume >= 1) clearInterval(fadeIn);
+            }, 50);
+        } else {
+            // 渐变到静音（0.5秒）
+            const fadeOut = setInterval(() => {
+                bgVideo.volume = Math.max(bgVideo.volume - 0.1, 0);
+                if (bgVideo.volume <= 0) {
+                    bgVideo.muted = true;
+                    clearInterval(fadeOut);
+                }
+            }, 50);
+        }
+        // // 切换静音状态（取反当前值）
+        // bgVideo.muted = !bgVideo.muted;
+        //
+        // 更新状态提示文字
+        statusTip.textContent = bgVideo.muted ? '静音中' : '播放中';
+        //
+        // 可选：添加切换动画（淡入淡出）
+        statusTip.style.opacity = '1';
+        setTimeout(() => {
+            statusTip.style.opacity = '0';
+        }, 1000);
+    });
+</script>
+
+
+<!--文章的头部图片展示-->
+<div id="bg_header"
+     style="width: 100%;position: relative;    height: <%= theme.post.post_header.bg_height %>;">
+    <!--     position: absolute;
+        top: 50%;
+        left: 50%;transform: translate(-50%, -50%); height: 100%;-->
+    <% if(theme.post.post_header.type === 'img'){ %>
+        <img src="<%= url_for(randomImg) %>" style="width: 100%;object-fit: cover;    aspect-ratio: 16 / 9;
+        z-index: -1;
+        " alt=""/>
+    <% }else if(theme.post.post_header.type === 'video'){ %>
+        <!--    loop todo loop属性导致视频不能正常自动切换 object-fit: cover;-->
+        <video data-change_rule="<%= theme.post.post_header.change_rule %>"
+               data-videos="<%- videoFiles %>" id="video_bg" src="<%= url_for(randomVideo) %>"
+               autoplay muted="muted" style="width: 100%;height: 100%;aspect-ratio: 16 / 9;object-fit: contain;
+    z-index: -1;"></video>
+    <% } %>
+
+    <!--    <div style="position: absolute;-->
+    <!--    width: 100% !important;-->
+    <!--    height: 100%;-->
+    <!--    /* top: 50%; */-->
+    <!--    top: 0;" onclick="changeMuted()"></div>-->
+
+    <!--    <iframe-->
+    <!--            src="https://www.acfun.cn/"-->
+    <!--            style="width: 100%; aspect-ratio: 16 / 9;z-index: -1; border: 0; object-fit: cover;"-->
+    <!--            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"-->
+    <!--            allowfullscreen-->
+    <!--            sandbox="allow-same-origin allow-scripts"-->
+    <!--    ></iframe>-->
+
+    <!--    <iframe style="width: 100%;object-fit: cover;    aspect-ratio: 16 / 9;z-index: -1;"-->
+    <!--            sandbox="allow-top-navigation allow-same-origin allow-scripts"-->
+    <!--            src="https://www.bilibili.com/"></iframe>-->
+    <!--    <iframe style="width: 100%;object-fit: cover;    aspect-ratio: 16 / 9;z-index: -1;" src="https://www.douyin.com/"></iframe>-->
+    <!--    <div onclick="changeVideo" style="width: 100%;height: 100%;position: absolute;top: 0;background-color:rgba(0,0,0,.1);-->
+    <!--    backdrop-filter: saturate(100%) blur(1px) opacity(20%);"></div>-->
+</div>
+<script>
+    console.log('site.videos111:')
+
+    const video_bg = document.getElementById('video_bg')
+
+    console.log('video_bg:', video_bg)
+    console.log('video_bg videos:', video_bg.dataset.videos)
+
+    let video_str = video_bg.dataset.videos
+    let change_rule = video_bg.dataset.change_rule
+    console.log('video_str:', video_str)
+
+    let videos = video_str.split(',');
+    console.log('videos:', videos)
+
+    if (change_rule === 'random') {
+        video_bg.addEventListener('ended', (event) => {
+            randomVideo()
+            // nextVideo()
+        })
+    } else if (change_rule === 'next') {
+        video_bg.addEventListener('ended', (event) => {
+            // randomVideo()
+            nextVideo()
+        })
+    } else if (change_rule === 'loop') {
+        video_bg.loop = true
+    }
+
+
+    // video_bg.click=()=>{
+    //     changeVideo()
+    // }
+
+    function changeMuted() {
+        console.log('切换视频的声音属性！', video_bg.munted)
+        video_bg.munted = !(video_bg.munted === 'munted' || video_bg.munted === true);
+        console.log('切换视频的声音属性！', video_bg.munted)
+    }
+
+    function changeVolume() {
+        console.log('修改音量！', video_bg.volume)
+        console.log('是否静音！', video_bg.munted)
+        // video_bg.munted = false
+        video_bg.munted = !(video_bg.munted === 'munted' || video_bg.munted === true|| video_bg.munted === 'true');
+        // video_bg.removeAttribute('munted')
+        console.log('是否静音！', video_bg.munted)
+        // if (video_bg.volume > 0) {
+        //     video_bg.volume = 0
+        // } else video_bg.volume = 1
+    }
+
+    var bg_header = document.getElementById('bg_header');
+    console.log('bg_header:', bg_header)
+    bg_header.addEventListener('click', changeVolume)
+
+    function changeVideo() {
+        // alert('点击事件！！')
+        console.log('点击事件')
+        // randomVideo = videos.length > 0
+        //     ? videoFiles[Math.floor(Math.random() * videoFiles.length)]
+        //     : null;
+        // console.log('changeVideo:',randomVideo)
+// 视频结束时执行的逻辑
+//         console.log('视频播放结束！');
+//         console.log('videos:', videos)
+//
+//         let src = videos.length > 0
+//             ? videos[Math.floor(Math.random() * videos.length)]
+//             : null;
+//         // let src=videos[4]
+//         console.log('src:', src)
+//
+//         video_bg.src = '/' + src;
+//         console.log('video_bg.src:', video_bg.src)
+//
+//         video_bg.play()
+    }
+
+    let index = 0;
+
+    function nextVideo() {
+        video_bg.src = '/video/q1.mp4'
+        bgVideo.src = '/video/q1.mp4'
+        // video_bg.muted = false
+        video_bg.play()
+        bgVideo.play()
+        // if (index < videos.length) {
+        //     video_bg.src = '/' + videos[index]
+        //     video_bg.play()
+        //     index++
+        // } else
+        //     index = 0;
+    }
+
+    function randomVideo() {
+        let src = videos.length > 0
+            ? videos[Math.floor(Math.random() * videos.length)]
+            : null;
+        console.log('src:', src)
+        video_bg.src = '/' + src;
+        video_bg.play()
+    }
+</script>
+<style>
+
+</style>

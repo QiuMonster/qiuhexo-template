@@ -1,0 +1,290 @@
+<!--<style>-->
+<!--    /* 内容区块 */-->
+<!--    .section {-->
+<!--        display: flex;-->
+<!--        justify-content: center;-->
+<!--        align-items: center;-->
+<!--        font-size: 2rem;-->
+<!--    }-->
+<!--    .section:nth-child(1) { background: #f0f0f0; }-->
+<!--    .section:nth-child(2) { background: #e0e0e0; }-->
+
+<!--    /* 图片容器（父元素） */-->
+<!--    .image-container {-->
+<!--        position: relative;-->
+<!--        overflow: hidden;-->
+<!--        border-radius: 8px;-->
+<!--        box-shadow: 0 4px 6px rgba(0,0,0,0.1);-->
+<!--        transition: all 0.3s ease;-->
+<!--        width: 300px;-->
+<!--        height: 200px;-->
+<!--    }-->
+
+<!--    /* 图片（子元素） */-->
+<!--    .image-container img {-->
+<!--        width: 100%;-->
+<!--        height: 100%;-->
+<!--        object-fit: cover;-->
+<!--        transition: transform 0.5s ease;-->
+<!--    }-->
+
+<!--    /* 图片上的覆盖元素 */-->
+<!--    .image-overlay {-->
+<!--        position: absolute;-->
+<!--        top: 0;-->
+<!--        left: 0;-->
+<!--        width: 100%;-->
+<!--        height: 100%;-->
+<!--        background: rgba(0,0,0,0.2);-->
+<!--        color: white;-->
+<!--        display: flex;-->
+<!--        align-items: center;-->
+<!--        justify-content: center;-->
+<!--        /*opacity: 0;*/-->
+<!--        opacity: 1;-->
+<!--        transition: opacity 0.3s ease;-->
+<!--        pointer-events: none; /* 关键属性：允许鼠标事件穿透 */-->
+<!--    }-->
+
+<!--    /* 鼠标悬停在父元素上时，同时控制图片和覆盖层 */-->
+<!--    .image-container:hover img {-->
+<!--        transform: scale(1.1);-->
+<!--    }-->
+
+<!--    .image-container:hover .image-overlay {-->
+<!--        opacity: 1;-->
+<!--    }-->
+
+<!--    /* 可选：父元素悬停时添加阴影效果 */-->
+<!--    .image-container:hover {-->
+<!--        box-shadow: 0 10px 15px rgba(0,0,0,0.2);-->
+<!--    }-->
+<!--</style>-->
+
+
+<!--<div id="section2" class="section">-->
+<!--    <a href="/">-->
+<!--    <div class="image-container">-->
+<!--        <img src="/img/post/1.jpg" alt="示例图片2">-->
+<!--        <div class="image-overlay">-->
+<!--            <h3>图片标题</h3>-->
+<!--            <p>图片描述信息</p>-->
+<!--        </div>-->
+<!--    </div></a>-->
+<!--</div>-->
+
+
+
+
+<div class="blog_detail_right_box" style="">
+
+    <%
+    // 实现随机进行文章推荐
+    // 1. 获取所有已发布文章（转换为数组）
+    const allPosts = site.posts.sort('-date').toArray();
+
+    // 2. 过滤当前文章（避免推荐自己）
+    const currentPostPath = page.path;
+    const filteredPosts = allPosts.filter(post => post.path !== currentPostPath);
+
+    // 3. 随机打乱数组（Fisher-Yates 洗牌算法）
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+    const shuffledPosts = shuffleArray(filteredPosts);
+
+    // 4. 选取前 3 篇作为推荐（可自定义数量）
+    const recommendCount = 3;
+    const randomPosts = shuffledPosts.slice(0, recommendCount);
+
+
+
+    const siteImages = site.siteImages
+ // console.log('site.siteImages:',site.siteImages)
+
+// 随机选择一个视频（处理空数组情况）
+// let randomImg = '/'+ siteImages.length > 0
+//         ? siteImages[Math.floor(Math.random() * siteImages.length)]
+//         : null;
+
+    %>
+
+    <!-- 仅当有推荐文章时渲染 background-color: rgba(0, 0, 0, .2);backdrop-filter: saturate(100%) blur(10px) grayscale(30%);padding: 10px;-->
+    <div style="min-height: 200px;border-radius: 8px;display: flex;flex-wrap: wrap;">
+        <div style="width: 100%;text-align: center;color: white;">推荐文章</div>
+        <%
+        if (randomPosts.length > 0) {
+        randomPosts.forEach(post=>{
+        %>
+            <div style="position: relative;border-radius: 4px;overflow: hidden;aspect-ratio: 2.4;margin: 5px 0 ;"
+            >
+                <a href="/<%= post.path %>" class="blog_commend_a">
+                    <!--                  post.cover -->
+                    <img class="blog_commend_img" src="<%= getRandomImg() %>" alt=""/>
+                    <div class="blog_commend_img_mask" style=""></div>
+                </a>
+                <div style="position: absolute;top: 0;padding: 4px 8px;border-radius: 8px;
+                    backdrop-filter: saturate(100%) blur(1.5px) grayscale(30%);pointer-events: none;">
+                    <a href="/<%= post.path %>" style="color: white;">
+                        <div style="font-size: 15px;">
+                            <%= post.title.slice(0, 10) %>
+                        </div>
+                        <div style="font-size: 13px;">
+                            <%= post.excerpt ? post.excerpt.replace(/<[^>]+>/g, '').slice(0, 25) + '...' : '暂无摘要' %>
+                            <!-- 过滤摘要中的 HTML 标签 -->
+                        </div>
+                    </a>
+                </div>
+            </div>
+        <% })
+        } %>
+    </div>
+    <!-- <div style="width: 100%;text-align: center;margin-top: 10px;">用户评论</div> -->
+    <!-- <div style="margin-top: 10px;height: 500px;background-color:pink;position: sticky;top: 60px;"> -->
+
+
+        <!--          评论模块 todo 重新进行设计 目标更加轻量化，简洁，实时高效 -->
+        <!--                <div th:replace="/blog/blog_comment"></div>-->
+        <!--                <el-scrollbar style="height: 100%;">-->
+        <!--                    <div style="display: flex;" v-for="i in 20">-->
+        <!--                        <div><img src="/static/image/2.jpg" style="width: 35px;border-radius:50%;aspect-ratio: 1;" alt=""/></div>-->
+        <!--                        <div>这是一个评论测试{{i}}</div>-->
+        <!--                    </div>-->
+        <!--                </el-scrollbar>-->
+
+
+    <!-- </div> -->
+
+
+    <!--            <div style="margin-top: 10px;height: 500px;background-color:pink;position: sticky;top: 60px;">-->
+
+    <!--            </div>-->
+    <!--        <div style="width: 100%;text-align: center;margin-top: 10px;">功能待定</div>-->
+    <!--            <div style="margin-top: 10px;min-height: 200px;background-color:pink;position: sticky;top: 60px;"></div>-->
+</div>
+<style>
+    .commend_post {
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+        filter: blur(0.4px);
+    }
+
+
+    .post_right_avatar {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 50%;
+        z-index: 9;
+        position: absolute;
+        margin-left: -25px;
+    }
+     .blog_commend_img {
+        width: 100%;
+        aspect-ratio: 2.4;
+        object-fit: cover;
+        transition: all .3s ease-in-out;
+    }
+
+    .blog_commend_img:hover {
+        transform: scale(1.1);
+        transition: all .3s ease-in-out;
+    }
+
+    .blog_commend_img_mask {
+        width: 100%;
+        aspect-ratio: 2.4;
+        position: absolute;
+        top: 0;
+        background-color: rgba(0, 0, 0, 0.3);
+        transition: all .2s ease-in-out;
+    }
+
+    .blog_commend_img_mask:hover {
+        background-color: rgba(0, 0, 0, 0.5);
+        transition: all .2s ease-in-out;
+    }
+    
+    /* 电脑端样式 - 实现sticky定位 */
+    @media (min-width: 993px) {
+        .blog_detail_right_box {
+            position: sticky;
+            top: 60px;
+            height: fit-content;
+        }
+    }
+    
+    /* 移动端样式 */
+    @media (max-width: 992px) {
+        .blog_detail_right_box {
+            width: 100%;
+            min-height: 1000px;
+            display: flex;
+            flex-direction: column;
+            position: static;
+        }
+        
+        /* 推荐文章项目 */
+        .blog_detail_right_box > div:first-of-type {
+            width: 100%;
+        }
+        
+        /* 推荐文章卡片 */
+        .blog_detail_right_box > div:first-of-type > div:not(:first-child) {
+            width: 100%;
+            margin: 10px 0;
+        }
+    }
+    
+    /* 亮色模式支持 */
+    html.light-theme {
+        /* 推荐文章标题 */
+        .blog_detail_right_box > div:first-of-type > div:first-child {
+            color: black !important;
+        }
+        
+        /* 图片遮罩 */
+        .blog_commend_img_mask {
+            /* background-color: rgba(0, 0, 0, 0.3); */
+            background-color: unset !important;
+        }
+        
+        .blog_commend_img_mask:hover {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        /* 推荐文章卡片文字颜色 - 精确选择路径 */
+        .blog_detail_right_box > div:first-of-type > div:not(:first-child) > div > a {
+            color: white !important;
+        }
+        
+        /* 确保标题和摘要文字都是黑色 */
+        .blog_detail_right_box > div:first-of-type > div:not(:first-child) > div > a > div {
+            color: white !important;
+        }
+    }
+    
+    /* 暗色模式支持 */
+    html.dark-theme {
+        .blog_detail_right_box > div:first-of-type > div:first-child {
+            color: white;
+        }
+        
+        .blog_commend_img_mask {
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        .blog_commend_img_mask:hover {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .blog_detail_right_box > div:first-of-type > div:not(:first-child) > a {
+            color: white;
+        }
+    }
+</style>

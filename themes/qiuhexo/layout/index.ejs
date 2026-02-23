@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= config.title %></title>
+    <link rel="stylesheet" href="<%= url_for('/css/style.css') %>">
+    <script src="<%= url_for('js/db.js') %>"></script>
+    <script>
+        const getData = () => {
+            fetch('http://localhost:3000/api/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json', // 指定发送数据类型为 JSON
+                    // 'Authorization': 'Bearer YOUR_TOKEN' // 可选：认证头
+                },
+                body: JSON.stringify({ // 需将对象转为 JSON 字符串
+                    name: '张三',
+                    age: 25,
+                    hobbies: ['编程', '阅读']
+                })
+            }).then(res => {
+                data = res.json()
+                console.log('inner data:', data)
+                // return data
+            })
+        }
+        // getData()
+    </script>
+</head>
+<body>
+
+<%- partial('_components/index_header') %>
+
+<div style="min-height: 800px;position: relative;">
+    <div class="index-content-container" style="display: flex;">
+
+<style>
+    .index-content-container {
+        padding: 40px 0 0;
+    }
+    
+    @media (max-width: 768px) {
+        .index-content-container {
+            padding: 20px 0 0;
+        }
+    }
+</style>
+        <div style="width: 100%;">
+            <!--      这个地方使用 page 和 site 都可以      -->
+            <%- partial('_components/index_post', {
+                posts: page.posts
+            }) %>
+        </div>
+<!--        <div style="width: 30%;padding-left: 20px;background-color:rgba(0,0,0,.3);">-->
+
+<!--        </div>-->
+    </div>
+
+
+    <!--  页码  -->
+    <%- partial('_components/pagination') %>
+    <!--    <div class="ui button" onclick="getData()">点击获取数据</div>-->
+
+
+</div>
+
+<script src="<%= url_for('js/main.js') %>"></script>
+</body>
+</html>

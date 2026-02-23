@@ -1,0 +1,249 @@
+
+
+<div class="qb_header">
+    <%
+    var theme = theme;
+    %>
+    <div class="qb_h_l">
+
+
+        <!--        <a href="">-->
+        <!--            <img class="qb_h_r_avatar" src="<%= url_for(theme.header.avatar.url) %>" alt="QiuMonster"/>-->
+        <!--        </a>-->
+<!--        <a href="">-->
+<!--            <img class="qb_h_r_avatar" src="img/QIUHEXO-release-20260220-v1.0.png" alt="QiuMonster"/>-->
+<!--        </a>-->
+
+        <a href="/">
+            <div class="qb_h_l_sign"><%= theme.header.name %></div>
+        </a>
+        <div class="qb_h_l_sign">
+            <%= theme.header.sign %>
+        </div>
+    </div>
+    <div class="qb_header-c">
+        <% for (var key in theme.menu) { %>
+            <!--                        <div class="qb_header-item">-->
+            <!--                            <a class="qb_header-item-a" href="/<%= key %>">-->
+            <!--                                <%= theme.menu[key] %>-->
+            <!--                            </a>-->
+            <!--                        </div>-->
+
+            <div class="hover_div" onmouseenter="hover(this)" onmouseleave="leave(this)">
+                <a href="<%= theme.menu[key].url %>">
+                    <button class="ui button">
+                        <%= theme.menu[key].title %>
+                    </button>
+                </a>
+                <!--  一级和二级菜单  -->
+                <% if (theme.menu[key].children ) {
+                if(theme.menu[key].children.length > 0){ %>
+                    <div class="qb_header_c_prop_div">
+                        <div class="ui buttons vertical">
+                            <% theme.menu[key].children.forEach(sub_menu=>{ %>
+                                <a href="<%= sub_menu.url %>" target="_blank">
+                                    <div class="ui button header_collect_btn">
+                                        <%= sub_menu.name %>
+                                    </div>
+                                </a>
+                            <% }) %>
+
+                        </div>
+                    </div>
+                <% } } %>
+            </div>
+
+        <% } %>
+    </div>
+    <div class="qb_h_r">
+        <!-- 桌面端头像 -->
+        <div class="desktop-avatar" onmouseenter="hover(this)" onmouseleave="leave(this)">
+            <a href="<%= url_for(theme.header.url) %>">
+                <img class="qb_h_r_avatar" src="<%= url_for(theme.header.avatar.url) %>"
+                     alt="QiuMonster"/>
+            </a>
+            <!--  一级和二级菜单  -->
+            <% if (theme.header.avatar.links && theme.header.avatar.links.length > 0) { %>
+                <div class="qb_header_c_prop_div">
+                    <div class="ui buttons vertical">
+                        <% theme.header.avatar.links.forEach(link=>{ %>
+                            <a href="<%= link.url %>" target="_blank">
+                                <div class="ui button header_collect_btn">
+                                    <%= link.name %>
+                                </div>
+                            </a>
+                        <% }) %>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+        <!-- 移动端头像 -->
+        <div class="mobile-avatar">
+            <img class="qb_h_r_avatar" id="mobileAvatar" src="<%= url_for(theme.header.avatar.url) %>"
+                 alt="QiuMonster"/>
+        </div>
+    </div>
+
+
+</div>
+
+<!-- 移动端导航菜单 -->
+<div class="mobile-menu" id="mobileMenu">
+    <% for (var key in theme.menu) { %>
+        <div class="mobile-menu-item">
+            <a href="<%= theme.menu[key].url %>"><%= theme.menu[key].title %></a>
+            <% if (theme.menu[key].children && theme.menu[key].children.length > 0) { %>
+                <div class="mobile-submenu" id="submenu-<%= key %>">
+                    <% theme.menu[key].children.forEach(sub_menu=>{ %>
+                        <div class="mobile-submenu-item">
+                            <a href="<%= sub_menu.url %>"><%= sub_menu.name %></a>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </div>
+    <% } %>
+</div>
+
+<script>
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // 移动端头像点击触发导航菜单
+        const mobileAvatar = document.getElementById('mobileAvatar');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        if (mobileAvatar && mobileMenu) {
+            // 移动端头像点击事件
+            mobileAvatar.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+            
+            // 点击菜单项后关闭菜单
+            const mobileMenuItems = mobileMenu.querySelectorAll('a');
+            mobileMenuItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                });
+            });
+        }
+
+        const target = document.querySelector('.qb_header');
+        // console.log('target:', target)
+        let lastScrollTop = 0;
+        const offset = 400; // 触发隐藏的滚动阈值（px）
+        // const offset = 100; // 触发隐藏的滚动阈值（px）
+
+        function handleScroll() {
+            const currentScrollTop = window.scrollY || document.documentElement.scrollTop;
+            const isScrollingDown = currentScrollTop > lastScrollTop; // 向下滚动（页面内容向上）
+
+
+            // 获取id 为 qb_post_r的对象
+            const qb_post_r = document.getElementById('qb_post_r')
+            const qb_post_div_a = document.getElementById('qb_post_div_a')
+            // 控制post的载体对象样式
+            const qb_post = document.getElementById('qb_post')
+            
+            // 检测是否为移动端
+            const isMobile = window.innerWidth <= 768;
+
+            // 隐藏时样式
+            function hidden() {
+                try {
+                    // 仅在非移动端时修改top值
+                    if (!isMobile) {
+                        // if (qb_post_r !== undefined)
+                        qb_post_r.style.top = '60px'
+                        // if (qb_post_div_a !== undefined)
+                        qb_post_div_a.style.top = '60px'
+                    }
+                    // 取消动态修改 #qb_post 样式
+                    // if (qb_post !== undefined)
+                    // qb_post.style.backdropFilter = 'saturate(100%) blur(2px) opacity(100%)'
+                } catch (e) {
+
+                }
+            }
+
+            // 展示时样式
+            function show() {
+                try {
+                    // 仅在非移动端时修改top值
+                    if (!isMobile) {
+                        qb_post_r.style.top = '10px'
+                        qb_post_div_a.style.top = '10px'
+                    }
+                    // qb_post.style.backgroundColor='#1c327bc4!important'
+                    // 取消动态修改 #qb_post 样式
+                    // qb_post.style.backdropFilter = 'saturate(100%) blur(100px) opacity(100%)'
+                } catch (e) {
+
+                }
+            }
+
+            // console.log('qb_post:',qb_post)
+            // 向上滚动（页面内容向下）：显示元素
+            if (!isScrollingDown) {
+                target.classList.remove('hidden');
+                hidden()
+
+
+            }
+
+            // 向下滚动且超过阈值：隐藏元素
+            if (isScrollingDown && currentScrollTop > offset) {
+                target.classList.add('hidden');
+                show()
+            }
+
+            // 页面顶部时强制显示（可选）
+            if (currentScrollTop === 0) {
+                target.classList.remove('hidden');
+                hidden()
+                // qb_post.style.backgroundColor='rgba(0, 0, 0, .4)!important'
+            }
+
+            lastScrollTop = currentScrollTop;
+        }
+
+        // 监听滚动事件（带节流优化）
+        window.addEventListener('scroll', throttle(handleScroll, 150));
+
+        // 节流函数（限制事件触发频率）
+        function throttle(fn, delay) {
+            let lastTime = 0;
+            return function (...args) {
+                const now = Date.now();
+                if (now - lastTime >= delay) {
+                    fn.apply(this, args);
+                    lastTime = now;
+                }
+            };
+        }
+    });
+
+
+</script>
+
+<script>
+    // 鼠标上浮展示二级菜单
+
+    const hover = (element) => {
+        // $(element).parent().parent().find('.prop_div').fadeIn('quick')
+        $(element).find('.qb_header_c_prop_div')?.css({'display': 'block', 'transition': 'opacity .5s'})
+        // console.log('hover prop_div element:',$(element).find('.prop_div'),new Date())
+
+    }
+    //移开鼠标隐藏二级菜单
+
+    const leave = (element) => {
+        // $(element).parent().parent().find('.prop_div').fadeOut('quick')
+        $(element).find('.qb_header_c_prop_div')?.css({'display': 'none', 'transition': 'opacity .5s'})
+        // console.log('leave element:',element,new Date())
+    }
+
+</script>
+
+<!--<div class="ui button">点击一下</div>-->

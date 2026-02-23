@@ -1,0 +1,177 @@
+language:
+  default: zh-CN
+  switch: true
+favicon: source/img/favicon.png
+theme_color: dark # 色彩模式 dark 暗色 light 亮色 默认暗色
+#menu: # 菜单
+#  home: /  # 主页
+#  archives: /archives  # 归档
+#  about: /about # 关于
+#  tags: /tags  # 标签
+#  categories: /categories  # 分类
+#  now: /now # 目前正在做的事情
+#  services: /services # 服务
+#  links: /links # 友链
+#menu: # 菜单
+#  home: 主页  # 主页
+#    h1: h1
+#    h2: h2
+#  archives: 归档  # 归档
+#  about: 关于 # 关于
+#  tags: 标签  # 标签
+#  categories: 分类  # 分类
+#  now: 现在 # 目前正在做的事情
+#  services: 服务 # 服务
+#  links: 友链 # 友链
+
+menu: # 菜单
+  home: # 主页
+    title: 主页
+    url: /
+  #    children:
+  #      - name: 故事人生
+  #        url: /tags/故事人生
+  community: # 社区
+    title: 社区
+    url: /
+    children:
+      - name: github
+        url: https://github.com/qiumonster
+      - name: gitee
+        url: https://gitee.com/qiumonster
+  archives:
+    title: 归档
+    url: /archives  # 归档
+  about:
+    title: 关于
+    url: /about # 关于
+  tags:
+    title: 标签
+    url: /tags
+  #    children:
+  #      - name: 故事人生
+  #        url: /tags/故事人生
+  #      - name: 人生感悟
+  #        url: /tags/人生感悟
+  #      - name: 耽美甜文
+  #        url: /tags/耽美甜文
+  #      - name: 文学
+  #        url: /tags/文学
+  categories:
+    title: 分类
+    url: /categories  # 分类
+  #  now:
+  #    title: 现在
+  #    url: /now  # 目前正在做的事情
+  #  services:
+  #    title: 服务
+  #    url: /services  # 服务
+  #  links:
+  friends:
+    title: 友链
+    url: /friends # 友链
+
+widgets: # 组件
+  - recent_posts
+  - category
+  - tag
+
+excerpt_link: Read More
+
+header: # 导航栏菜单
+  name: QIUHEXO # 顶部左侧展示的个人标签
+  sign: 用代码为世界助力 # 顶部左侧展示的个人标签
+  url: https://qiumonster.com # 右侧头像链接地址
+  avatar:
+    url: /img/QiuMonster.jpg  # 右侧个人头像地址
+#    links:
+#      - name: 登录
+#        url: /
+index: # 主页配置
+  max_content_len: 150 # 最大的文章简介字数
+  show_post_img: true # 是否展示图片 默认 true 值 true false
+  aspect_ratio: 16/9 # 文章卡片展示比例 默认 有图片 16/9  无图片 2
+
+  img_mask_filter: 1 # 背景图片遮罩高斯模糊强度 数越大越模糊 默认 1
+  img_mask_opacity: 10% # 透明度
+
+  index_post_w: 86% # 首页 默认文章卡片容器宽度
+  blog_commend_w: 33.3333% # 首页卡片宽度 注意与index_post_w配合使用
+
+  header:
+    show: false # 是否展示header图片或视频样式
+
+
+layout: # 基本的布局配置
+  bg:
+    use: false # 默认 false
+    url: /img/posts/5.png # 全局的背景图片
+post:
+  post_header:
+    type: 'img' # 展示模式 img video
+    change_rule: 'random' # 背景视频的切换方式 random 随机 next 顺序 loop 循环
+    bg_height: 100vh # 默认的文章页面背景高度 推荐60vh  100vh是背景纯享版  113vh 设置60vh时 想要背景透明需要设置#bg_header的overflow-y为unset
+
+
+about: # 关于
+  avatar: /img/QiuMonster.jpg  # 头像路径
+  position: 全栈开发者 | 技术博主  # 职位/身份
+  slogan: 用代码为世界助力 # 标语
+  bio: 我是一个自由开发者，总是在不断的失败中前进，不时的迷茫也会阻碍我的脚步，但是我相信一定会找到通向成功的那条路。  # 简介内容
+  social: # 社交媒体链接
+    - url: https://github.com/qiumonster
+      icon: fab fa-github
+  skills: # 技能列表
+    - 前端
+    - React/Vue
+    - Node.js
+    - 深度学习
+    - 算法
+    - unity
+    - 视频剪辑
+    - 平面设计
+    - 游戏制作
+    - 写小说，歌词
+    - 前端性能优化
+    - 响应式设计
+  contacts: # 联系方式
+    - icon: fas fa-envelope
+      text: qiumonster@163.com
+      #    - icon: fas fa-phone
+      # text: +86 138-1234-5678
+      #    - icon: fas fa-map-marker-alt
+      # text: 中国·上海
+
+friends:
+  - name: QiuMonster   # 好友名称
+    avatar: /img/QiuMonster.jpg  # 头像路径（支持绝对/相对URL）
+    bio: 用代码为世界贡献  # 简介
+    url: https://qiumonster.com  # 友链地址
+    site: qiumonster.com  # 站点标识
+  # 可继续添加更多友链...
+# 底部的footer数据
+footer:
+# 主题_config.yml
+font_awesome:
+  enable: true
+  cdn: //cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/css/all.min.css
+# 主题_config.yml
+font:
+  enable: true
+  family: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+# hexo-admin 配置
+admin:
+  username:   # 登录用户名（建议复杂）
+  password_hash:   # 密码的哈希值（非明文） #
+  secret:   # 用于生成 session 的密钥（建议随机字符串）
+  deploy_command: 'hexo generate && hexo deploy'  # 点击「发布」时自动执行的命令
+  # ... 其他已有配置（如 username、password_hash）
+  upload:
+    # 上传文件的目标目录（相对于 Hexo 根目录）
+    # 示例：上传到 source/images（推荐）
+    dir: 'source/images'
+    # 上传后生成的图片链接前缀（最终路径 = 前缀 + 文件名）
+    # 示例：链接为 /images/文件名.png（与 Hexo 渲染后的路径一致）
+    path: '/images/'
+    # 可选：限制上传文件类型（如仅图片）
+    types: [ 'image/jpeg','image/jpg', 'image/png', 'image/gif' ]

@@ -1,0 +1,154 @@
+<!--分类的按钮样式-->
+<link rel="stylesheet" href="<%= url_for('/css/category_btn.css') %>">
+<div class="category-container">
+
+<style>
+    .category-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        min-height: 250px;
+        align-items: flex-start;
+        padding: 0 10%;
+    }
+    
+    @media (max-width: 768px) {
+        .category-container {
+            padding: 0;
+        }
+    }
+    
+    /* 暗色模式适配 */
+    html.dark-theme .category-container {
+        background-color: rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    /* 确保分类按钮在暗色模式下依然清晰可见 */
+    html.dark-theme .category-button {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    html.dark-theme .category-button:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4) !important;
+    }
+    
+    /* 直接为暗色模式设置按钮背景色 - 使用更具体的选择器 */
+    <% site.categories.sort('time').each(function(category, index) { %>
+        <% 
+            // 为暗色模式使用更亮、更饱和的颜色，确保在深色背景下清晰可见
+            const darkColors = ['#FF5252', '#40E0D0', '#41B883', '#FFD700', '#FF6B35', '#8A2BE2', '#00CED1', '#FF69B4'];
+            const darkBgColor = darkColors[index % darkColors.length];
+        %>
+        html.dark-theme .category-buttons a.category-button:nth-child(<%= index + 1 %>) {
+            background-color: <%= darkBgColor %> !important;
+            color: white !important;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4) !important;
+        }
+        
+        html.dark-theme .category-buttons a.category-button:nth-child(<%= index + 1 %>):hover {
+            background-color: <%= darkBgColor.replace(')', ', 0.8)').replace('rgb', 'rgba') %> !important;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5) !important;
+        }
+    <% }) %>
+    
+    /* 亮色模式按钮样式 */
+    .category-buttons a.category-button {
+        color: white !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+    }
+    
+    .category-buttons a.category-button:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+    }
+</style>
+    <div class="category-buttons">
+        <% site.categories.sort('time').each(function(category, index) { %>
+            <% 
+                // 亮色模式颜色
+                const lightColors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEEAD'];
+                const lightBgColor = lightColors[index % lightColors.length];
+                const lightHoverColor = `hsl(${(index * (360 / site.categories.length))}, 70%, 60%)`;
+                
+                // 暗色模式颜色（更亮的版本，确保在深色背景下清晰可见）
+                const darkColors = ['#FF8787', '#7DE2DC', '#76C8E3', '#B8E0D2', '#FFD384'];
+                const darkBgColor = darkColors[index % darkColors.length];
+                const darkHoverColor = `hsl(${(index * (360 / site.categories.length))}, 80%, 70%)`;
+            %>
+            <a href="<%- url_for(category.path) %>"
+               class="category-button"
+               style="background-color: <%= lightBgColor %>; --hover-color: <%= lightHoverColor %>; --dark-bg-color: <%= darkBgColor %>; --dark-hover-color: <%= darkHoverColor %>">
+                <%= category.name %>
+                <span class="category-count"><%= category.length %></span>
+            </a>
+        <% }) %>
+    </div>
+</div>
+
+<script>
+    // 主题切换时更新分类按钮颜色
+    function updateCategoryButtonColors() {
+        const isDarkMode = document.documentElement.classList.contains('dark-theme');
+        const buttons = document.querySelectorAll('.category-button');
+        
+        console.log('主题切换检测:', isDarkMode ? '暗色模式' : '亮色模式');
+        console.log('找到的按钮数量:', buttons.length);
+        
+        // 亮色模式颜色（与CSS保持一致）
+        const lightColors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEEAD', '#41B883', '#FFD700', '#FF69B4'];
+        // 暗色模式颜色（与CSS保持一致，使用更亮的颜色）
+        const darkColors = ['#FF5252', '#40E0D0', '#41B883', '#FFD700', '#FF6B35', '#8A2BE2', '#00CED1', '#FF69B4'];
+        
+        buttons.forEach((button, index) => {
+            if (isDarkMode) {
+                // 设置暗色模式颜色
+                const darkBgColor = darkColors[index % darkColors.length];
+                console.log(`设置按钮 ${index + 1} 暗色模式颜色:`, darkBgColor);
+                button.style.backgroundColor = darkBgColor;
+                button.style.color = 'white';
+                button.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.4)';
+            } else {
+                // 设置亮色模式颜色
+                const lightBgColor = lightColors[index % lightColors.length];
+                console.log(`设置按钮 ${index + 1} 亮色模式颜色:`, lightBgColor);
+                button.style.backgroundColor = lightBgColor;
+                button.style.color = 'white';
+                button.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.2)';
+            }
+        });
+    }
+    
+    // 初始化时更新颜色
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM加载完成，初始化分类按钮颜色');
+        updateCategoryButtonColors();
+    });
+    
+    // 监听主题切换事件
+    document.addEventListener('themeChange', function() {
+        console.log('收到主题切换事件');
+        updateCategoryButtonColors();
+    });
+    
+    // 监听html类名变化
+    const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            if (mutation.attributeName === 'class') {
+                console.log('检测到html类名变化:', mutation.target.className);
+                updateCategoryButtonColors();
+            }
+        });
+    });
+    
+    observer.observe(document.documentElement, { attributes: true });
+    
+    // 手动触发一次更新，确保初始状态正确
+    setTimeout(() => {
+        console.log('延迟触发更新分类按钮颜色');
+        updateCategoryButtonColors();
+    }, 100);
+    
+    // 直接触发一次更新
+    console.log('直接触发更新分类按钮颜色');
+    updateCategoryButtonColors();
+</script>
+

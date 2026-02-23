@@ -1,0 +1,223 @@
+
+
+<!--     上下文博客-->
+<div style="display: flex;flex-wrap: wrap;">
+
+    <% if (page.prev) { %>
+
+        <div class="blog_history">
+            <a class="blog_commend_a" href="<%= url_for(page.prev.path) %>" title="上一篇：<%= page.prev.title %>">
+                <img class="blog_commend_img" src="<%= url_for('/img/post/1.jpg') %>" alt=""/>
+                <!--                        <img v-else class="blog_commend_img" src="/static/image/image/搜图神器_1702345247271.jpg"-->
+                <!--                             alt=""/>-->
+                <div class="blog_commend_img_mask" style=""></div>
+            </a>
+            <div style="position: absolute;top: 0;padding: 4px 4px;">
+                <a style="color: white;">
+                    <div style="font-size: 1.2em;padding:4px;">
+                        <%= page.prev.title.length > 15 ? page.prev.title.substring(0, 15) + '...' : page.prev.title %>
+                    </div>
+                </a>
+            </div>
+            <div style="position: absolute;bottom: 0;padding: 6px;color: white;font-size: .8em;border-radius: 0 8px 8px 0;
+                backdrop-filter: saturate(100%) blur(4px) grayscale(30%);">
+                <div style="position: absolute;top: 0;filter: blur(1px);width: 100%;">
+                </div>
+                <span style="margin: 4px 8px;">
+                      <i class="icon tags" style="color: orangered;"></i>
+                    <%
+                        console.log('page.prev.categories.length:', page.prev.categories.length)
+                        console.log('page.prev.categories:', page.prev.categories)
+
+                    if (page.prev.categories && page.prev.categories.length > 0) {
+                    for (let index = 0; index < page.prev.categories.length; index++) {
+                        let category = page.prev.categories[index]
+
+                        console.log('category:', category)
+                        // 最多渲染两个
+                        // if (index > 1)
+                        //     break;
+                    %>
+                    <span style="margin-right:6px;">
+                       <a href="<%= url_for(category.path) %>" style="color: white;"><%= category.name %></a>
+                     </span>
+
+                    <% } } %>
+
+                </span>
+                <span style="margin: 4px 8px;">
+                         <i class="icon folder open" style="color: yellowgreen;"></i>
+                    <% if (page.prev.tags && page.prev.tags.length > 0) {
+                    for (let index = 0; index < page.prev.tags.length; index++) {
+                        let tag = page.prev.tags[index]
+
+                        // 最多渲染两个
+                        // if (index > 1)
+                        //     break;
+                    %>
+                    <span style="margin-right:6px;">
+                       <a href="<%= url_for(tag.path) %>" style="color: white;"><%= tag.name %></a>
+                     </span>
+
+                    <% } } %>
+                </span>
+            </div>
+            <div style="position: absolute;bottom: 0;right:0;padding:6px;color: white;border-radius: 8px 0  0 8px;
+                backdrop-filter: saturate(100%) blur(4px) grayscale(30%);">
+                                    <span style="float: right;"><i class="icon time"></i>
+                                                        <%= page.prev.date.format('YYYY-MM-DD') %>
+                                 </span>
+            </div>
+        </div>
+
+    <% }else{ %>
+        <div class="blog_history">
+            <a class="blog_commend_a">
+                <img class="blog_commend_img" src="<%= url_for('/img/post/1.jpg') %>"
+                     alt=""/>
+                <div class="blog_commend_img_mask" style=""></div>
+            </a>
+            <div style="position: absolute;top: 0;padding: 4px 4px;width:100%;">
+                <div style="font-size: 1.2em;padding:4px;text-align: center;color: white;width:100%;">
+                    暂无上一篇文章
+                </div>
+            </div>
+        </div>
+
+    <% } %>
+
+    <% if (page.next) { %>
+
+        <div class="blog_history">
+            <a class="blog_commend_a" href="<%= url_for(page.next.path) %>" title="上一篇：<%= page.next.title %>">
+                <img class="blog_commend_img" src="<%= url_for('/img/post/2.jpg') %>" alt=""/>
+                <!--                        <img v-else class="blog_commend_img" src="/static/image/image/搜图神器_1702345247271.jpg"-->
+                <!--                             alt=""/>-->
+                <div class="blog_commend_img_mask" style=""></div>
+            </a>
+            <div style="position: absolute;top: 0;padding: 4px 4px;">
+                <a style="color: white;">
+                    <div style="font-size: 1.2em;padding:4px;">
+                        <%= page.next.title.length > 15 ? page.next.title.substring(0, 15) + '...' : page.next.title %>
+                    </div>
+                </a>
+            </div>
+            <div style="position: absolute;bottom: 0;padding: 6px;color: white;font-size: .8em;border-radius: 0 8px 8px 0;
+                backdrop-filter: saturate(100%) blur(4px) grayscale(30%);">
+                <div style="position: absolute;top: 0;filter: blur(1px);width: 100%;">
+                </div>
+                <span style="margin: 4px 8px;">
+                      <i class="icon tags" style="color: orangered;"></i>
+                    <%  if (page.next.categories && page.next.categories.length > 0) {
+                    for (let index = 0; index < page.next.categories.length; index++) {
+                        let category = page.next.categories[index]
+
+                        // 最多渲染两个
+                        // if (index > 1)
+                        //     break;
+                    %>
+                    <span style="margin-right:6px;">
+                       <a href="<%= url_for(category.path) %>" style="color: white;"><%= category.name %></a>
+                     </span>
+
+                    <% }} %>
+
+                </span>
+                <span style="margin: 4px 8px;">
+                         <i class="icon folder open" style="color: yellowgreen;"></i>
+                    <%
+                    if (page.next.tags && page.next.tags.length > 0) {
+                        for (let index = 0; index < page.next.tags.length; index++) {
+                        let tag = page.next.tags[index]
+
+                        // if (index > 1)
+                        //     break;
+                        %>
+                    <span style="margin-right:6px;">
+                       <a href="<%= url_for(tag.path) %>" style="color: white;"><%= tag.name %></a>
+                     </span>
+
+                    <% } } %>
+                </span>
+            </div>
+            <div style="position: absolute;bottom: 0;right:0;padding:6px;color: white;border-radius: 8px 0  0 8px;
+                backdrop-filter: saturate(100%) blur(4px) grayscale(30%);">
+                                    <span style="float: right;"><i class="icon time"></i>
+                                                        <%= page.prev.date.format('YYYY-MM-DD') %>
+                                 </span>
+            </div>
+        </div>
+
+    <% } else{ %>
+        <div class="blog_history" v-else>
+            <a class="blog_commend_a">
+                <img class="blog_commend_img" src="<%= url_for('/img/post/2.jpg') %>"
+                     alt=""/>
+                <div class="blog_commend_img_mask" style=""></div>
+            </a>
+            <div style="position: absolute;top: 0;padding: 4px 4px;width:100%;">
+                <div style="font-size: 1.2em;padding:4px;text-align: center;color: white;width:100%;">
+                    暂无下一篇文章
+                </div>
+            </div>
+
+        </div>
+    <% } %>
+</div>
+
+<style>
+    /*推荐文章的封面图片*/
+    .blog_commend_img {
+        width: 100%;
+        aspect-ratio: 2.4;
+        object-fit: cover;
+        transition: all .3s ease-in-out;
+    }
+
+    .blog_commend_img:hover {
+        transform: scale(1.1);
+        transition: all .3s ease-in-out;
+    }
+
+    .blog_commend_img_mask {
+        width: 100%;
+        aspect-ratio: 2.4;
+        position: absolute;
+        top: 0;
+        background-color: rgba(0, 0, 0, 0.3);
+        transition: all .2s ease-in-out;
+    }
+
+    .blog_commend_img_mask:hover {
+        background-color: rgba(0, 0, 0, 0.5);
+        transition: all .2s ease-in-out;
+    }
+
+    .blog_commend_a:hover > .blog_commend_img {
+        transform: scale(1.1);
+        transition: all .3s ease-in-out;
+    }
+
+    /*历史博客推荐*/
+    .blog_history {
+        position: relative;
+        margin: 1% 1% 0 1%;
+        border-radius: 4px;
+        overflow: hidden;
+        aspect-ratio: 3;
+        width: 48%;
+    }
+
+    @media (min-width: 560px) and (max-width: 992px) {
+        /*.blog_history {*/
+        /*    width: 100%;*/
+        /*}*/
+    }
+
+    @media (max-width: 992px) {
+
+        .blog_history {
+            width: 100%;
+        }
+    }
+</style>

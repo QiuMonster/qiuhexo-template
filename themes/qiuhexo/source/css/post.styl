@@ -1,0 +1,520 @@
+#post
+  position relative
+
+#qb_post
+  backdrop-filter: saturate(100%) blur(2px) opacity(100%);
+  display flex;
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  transition: margin 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s ease-in-out, border-radius 0.25s ease;
+  margin: 8px 6px;
+
+/* 文章标题样式 */
+.post-title {
+  text-align: center;
+  font-size: 2.2em;
+  font-weight: bold;
+  margin-bottom: 20px;
+  padding: 10px 0;
+  line-height: 1.3;
+}
+
+/* 文章元数据样式 */
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.95em;
+  margin-bottom: 30px;
+  padding: 15px;
+  border-radius: 10px;
+  background-color: rgba(0, 0, 0, 0.1);
+  backdrop-filter: saturate(100%) blur(4px);
+  gap: 15px;
+}
+
+/* 元数据项样式 */
+.post-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background-color: rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.post-meta-item:hover {
+  background-color: rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.post-meta-item i {
+  font-size: 1.1em;
+}
+
+/* 封面图样式 */
+.post-cover {
+  margin-top: 20px;
+  text-align: center;
+  width: 100%;
+}
+
+.post-cover img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.post-cover img:hover {
+  transform: scale(1.02);
+}
+
+/* 亮色模式样式 */
+html.light-theme {
+  .post-meta {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+  
+  .post-meta-item {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+  
+  .post-meta-item:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* 暗色模式样式 */
+html.dark-theme {
+  .post-meta {
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+  
+  .post-meta-item {
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+  
+  .post-meta-item:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .post-title {
+    font-size: 1.8em;
+  }
+  
+  .post-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  .post-meta-item {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 8px 12px;
+  }
+  
+  .post-cover img {
+    border-radius: 8px;
+  }
+}
+
+/* 平板适配 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .post-meta {
+    gap: 10px;
+  }
+  
+  .post-meta-item {
+    padding: 4px 8px;
+    font-size: 0.9em;
+  }
+}
+
+/* 无障碍支持 */
+@media (prefers-reduced-motion: reduce) {
+  .post-meta-item,
+  .post-cover img {
+    transition: none;
+  }
+  
+  .post-meta-item:hover {
+    transform: none;
+  }
+}
+
+/* 版权声明样式 */
+.copyright-notice {
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 8px;
+  /*background-color: rgba(0, 0, 0, 0.3);*/
+  box-shadow: 0 0 2px 2px rgba(0,0,0,0.1);
+  backdrop-filter: blur(5px);
+  
+  p {
+    margin: 8px 0;
+  }
+  
+  i {
+    margin-right: 8px;
+  }
+  
+  a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* 亮色模式下的版权声明 */
+html.light-theme {
+  .copyright-notice {
+    /* background-color: rgba(0, 0, 0, 0.1);*/
+    color: #1e293b;
+    
+    i.copyright {
+      color: #e74c3c;
+    }
+    
+    i.linkify {
+      color: #3498db;
+    }
+    
+    i.creative {
+      color: #2ecc71;
+    }
+    
+    a {
+      color: #3498db;
+    }
+    
+    a:hover {
+      color: #2980b9;
+    }
+  }
+}
+
+/* 暗色模式下的版权声明 */
+html.dark-theme {
+  .copyright-notice {
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    
+    i.copyright {
+      color: #ff6b6b;
+    }
+    
+    i.linkify {
+      color: #4ecdc4;
+    }
+    
+    i.creative {
+      color: #45b7d1;
+    }
+    
+    a {
+      color: yellow;
+    }
+    
+    a:hover {
+      color: #45b7d1;
+    }
+  }
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .copyright-notice {
+    padding: 12px;
+    margin: 15px 0;
+  }
+  
+  .copyright-notice p {
+    font-size: 0.9em;
+  }
+}
+
+/* 亮色模式 */
+html.light-theme {
+
+  
+ 
+
+  #qb_post {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* 只设置基本文本元素颜色，避免影响代码高亮 */
+  #qb_post .post-title,
+  #qb_post .post-meta,
+  #qb_post .post-meta-item,
+  #qb_post .post-meta-item * {
+    color: #1e293b;
+  }
+ 
+
+  /* 使用id选择器设置文章内容文本颜色，避免影响代码和工具栏 */
+  #content :not(pre):not(code):not(.token):not(.code-toolbar):not(.toolbar):not(.toolbar-item) {
+    color: #1e293b;
+  }
+  
+  /* 为p标签添加首行缩进 */
+  #content p {
+    text-indent: 2em;
+  }
+  
+  /* 确保代码工具栏文字颜色正确 */
+  #content .code-toolbar > .toolbar,
+  #content .code-toolbar > .toolbar *,
+  #qb_post div.code-toolbar > .toolbar,
+  #qb_post div.code-toolbar > .toolbar * {
+    color: #ffffff !important;
+    text-shadow: 0 1px rgba(0, 0, 0, .5) !important;
+    font-weight: 500 !important;
+  }
+  
+  /* 特别确保复制按钮和语言类型文字颜色 */
+  #content .copy-to-clipboard-button,
+  #content .code-toolbar .toolbar-item span,
+  #qb_post .copy-to-clipboard-button,
+  #qb_post .code-toolbar .toolbar-item span {
+    color: #ffffff !important;
+  }
+
+}
+
+/* 暗色模式 */
+html.dark-theme {
+  
+  #qb_post {
+    background-color: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* 只设置基本文本元素颜色，避免影响代码高亮 */
+  #qb_post .post-title,
+  #qb_post .post-meta,
+  #qb_post .post-meta-item,
+  #qb_post .post-meta-item * {
+    color: white;
+  }
+  
+  /* 使用id选择器设置文章内容文本颜色，避免影响代码和工具栏 */
+  #content :not(pre):not(code):not(.token):not(.code-toolbar):not(.toolbar):not(.toolbar-item) {
+    color: white;
+  }
+  
+  /* 为p标签添加首行缩进 */
+  #content p {
+    text-indent: 2em;
+  }
+  
+  /* 确保代码工具栏文字颜色正确 */
+  #content .code-toolbar > .toolbar,
+  #content .code-toolbar > .toolbar *,
+  #qb_post div.code-toolbar > .toolbar,
+  #qb_post div.code-toolbar > .toolbar * {
+    color: #ffffff !important;
+    text-shadow: 0 1px rgba(0, 0, 0, .5) !important;
+    font-weight: 500 !important;
+  }
+  
+  /* 特别确保复制按钮和语言类型文字颜色 */
+  #content .copy-to-clipboard-button,
+  #content .code-toolbar .toolbar-item span,
+  #qb_post .copy-to-clipboard-button,
+  #qb_post .code-toolbar .toolbar-item span {
+    color: #ffffff !important;
+  }
+
+}
+
+#qb_post_l
+  //width 75%
+  width 65%
+  // padding 0 20px 0 10px;
+
+#qb_post_r
+  //width 25%
+  width 20%
+  min-height 100%
+  transition all .5s ease
+
+// 移动端适配
+@media (max-width: 768px) {
+  #qb_post {
+    flex-direction: column;
+    padding: 10px;
+  }
+  
+  #qb_post_l {
+    width: 100% !important;
+    flex: 1 1 100%;
+  }
+  
+  #qb_post_r {
+    width: 100% !important;
+    flex: 1 1 100%;
+    position: relative;
+    top: auto;
+    order: 1;
+  }
+  
+  .blog_detail_right_box {
+    width: 100% !important;
+    min-height: unset !important;
+  }
+  
+  .blog_detail_right_box > div:first-of-type {
+    width: 100%;
+  }
+  
+  .blog_detail_right_box > div:first-of-type > div:not(:first-child) {
+    width: 100%;
+    margin: 10px 0;
+  }
+}
+
+/* 全局重置样式（可选） */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* 边距和内边距包含在宽度中 */
+}
+
+///* 12 级设备断点（覆盖从折叠屏到 8K 屏的全场景） */
+///* 1. 极小折叠屏（<240px，如旧款功能机） */
+//@media (min-width: 240px) {
+//  #qb_post {
+//    margin: 10px 8px;
+//    //background: #ff8787;
+//    border-radius: 8px;
+//  }
+//}
+//
+///* 2. 小折叠屏（240px~319px，如三星 Z Flip 竖屏） */
+//@media (min-width: 320px) {
+//  #qb_post {
+//    margin: 12px 10px;
+//    //background: #ffa8a8;
+//    border-radius: 10px;
+//  }
+//}
+//
+///* 3. 小手机（320px~374px，如 iPhone SE） */
+//@media (min-width: 375px) {
+//  #qb_post {
+//    margin: 14px 12px;
+//    //background: #ffc9c9;
+//    border-radius: 12px;
+//  }
+//}
+//
+///* 4. 主流手机（375px~479px，如 iPhone 14） */
+//@media (min-width: 480px) {
+//  #qb_post {
+//    margin: 16px 14px;
+//    //background: #ffdcdc;
+//    //color: #2d3436; /* 浅色背景时文字变色 */
+//  }
+//}
+//
+///* 5. 大屏手机（480px~639px，如三星 S23 Ultra） */
+//@media (min-width: 640px) {
+//  #qb_post {
+//    margin: 18px 16px;
+//    //background: #ffe9e9;
+//    padding: 28px 36px; /* 增大内边距 */
+//  }
+//}
+//
+///* 6. 迷你平板（640px~767px，如 iPad Mini 竖屏） */
+//@media (min-width: 768px) {
+//  #qb_post {
+//    margin: 22px 20px;
+//    //background: #ff6b6b; /* 红色循环（区分竖/横屏） */
+//    //color: white;
+//  }
+//}
+//
+///* 7. 常规平板（768px~1023px，如 iPad Air 横屏） */
+//@media (min-width: 1024px) {
+//  #qb_post {
+//    margin: 28px 24px;
+//    //background: #ff8787;
+//    border-radius: 16px;
+//  }
+//}
+//
+///* 8. 小桌面（1024px~1279px，如 13" 笔记本） */
+//@media (min-width: 1280px) {
+//  #qb_post {
+//    margin: 36px 32px;
+//    //background: #ffa8a8;
+//    //padding: 32px 40px;
+//    padding 10px 10%;
+//
+//  }
+//}
+//
+///* 9. 中桌面（1280px~1599px，如 24" 显示器） */
+//@media (min-width: 1600px) {
+//  #qb_post {
+//    margin: 44px 40px;
+//    //background: #ffc9c9;
+//    //color: #2d3436;
+//  }
+//}
+//
+///* 10. 大桌面（1600px~1919px，如 27" 2K 屏） */
+//@media (min-width: 1920px) {
+//  #qb_post {
+//    margin: 52px 48px;
+//    //background: #ffdcdc;
+//    border-radius: 20px;
+//  }
+//}
+//
+///* 11. 超宽桌面（1920px~2559px，如 34" 带鱼屏） */
+//@media (min-width: 2560px) {
+//  #qb_post {
+//    margin: 60px 56px;
+//    //background: #ffe9e9;
+//    padding: 40px 48px;
+//    //padding 10px 10%;
+//  }
+//}
+//
+///* 12. 8K 超高清屏（≥2560px） */
+//@media (min-width: 3840px) {
+//  #qb_post {
+//    margin: 72px 68px;
+//    //background: #ff6b6b; /* 红色循环（高端设备标识） */
+//    //color: white;
+//    border-radius: 24px;
+//  }
+//}
+//
+///* 特殊场景：横屏手机（宽>高） */
+//@media (orientation: landscape) and (max-height: 500px) {
+//  #qb_post {
+//    margin: 10px 24px; /* 横屏时增大水平边距 */
+//    padding: 16px 24px; /* 缩小内边距适应横向空间 */
+//  }
+//}

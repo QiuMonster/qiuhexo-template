@@ -1,0 +1,13 @@
+menu: # 菜单
+  home: 主页  # 主页
+  archives: 归档  # 归档
+  about: 关于 # 关于
+  tags: /tags  # 标签
+  categories: 标签  # 分类
+  now: 现在 # 目前正在做的事情
+  services: 服务 # 服务
+  links: 友链 # 友链
+
+friends:
+  title: 友情链接    # 页面标题
+  description: 这里记录了一起成长的小伙伴们，点击卡片访问他们的精彩内容  # 页面简介

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= page.title %></title>
+    <link rel="stylesheet" href="<%= url_for('/css/style.css') %>">
+
+    <link rel="stylesheet" href="<%= url_for('/css/now.css') %>">
+</head>
+<body>
+<%- partial('header') %>
+
+<div><%=page.title%></div>
+
+<div class="test-div">测试的box样式</div>
+</body>
+</html>

@@ -1,0 +1,253 @@
+/* 页脚整体样式 */
+.footer {
+  /* 液态玻璃效果 */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px) saturate(100%);
+  -webkit-backdrop-filter: blur(10px) saturate(100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  color: #ffffff;
+  padding: 40px 20px 20px;
+  margin-top: 40px;
+  margin: 6px;
+  border-radius: 10px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.footer-top {
+  border-bottom: 1px solid #34495e;
+  padding-bottom: 30px;
+  margin-bottom: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 列布局 */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 200px;
+  margin-bottom: 20px;
+}
+
+.footer-column h4 {
+  font-size: 1.2em;
+  margin-bottom: 15px;
+  color: yellow;
+  border-bottom: 2px solid #3498db;
+  display: inline-block;
+  padding-bottom: 5px;
+  font-weight: 600;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column li {
+  margin-bottom: 10px;
+}
+
+.footer-column a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.footer-column a:hover {
+  color: yellow;
+  transform: translateX(3px);
+}
+
+/* 社交图标样式 */
+.footer-column .fab {
+  width: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+  color: #3498db;
+}
+
+/* 底部版权区 */
+.footer-bottom {
+  margin-top: 20px;
+  font-size: 0.9em;
+  color: #bdc3c7;
+}
+
+.copyright {
+  color: white;
+  text-align: center;
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.copyright a {
+  color: yellow;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.copyright a:hover {
+  color: #ffdd33;
+  text-decoration: underline;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .footer-links {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-column {
+    flex: 100%;
+    max-width: 300px;
+  }
+
+  .footer-column h4 {
+    display: block;
+    text-align: center;
+  }
+
+  .footer-column .fab {
+    margin-right: 5px;
+  }
+}
+
+/* 亮色模式支持 */
+html.light-theme {
+  .footer {
+    background: rgba(248, 250, 252, 0.9);
+    color: #1e293b;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  }
+  
+  .footer-top {
+    border-bottom-color: #e2e8f0;
+  }
+  
+  .footer-column h4 {
+    color: #333;
+    border-bottom-color: #94a3b8;
+  }
+  
+  .footer-column ul {
+    color: #475569;
+  }
+  
+  .footer-column li {
+    color: #475569;
+  }
+  
+  .footer-column a {
+    color: #475569;
+  }
+  
+  .footer-column a:hover {
+    color: #333;
+    text-decoration: none;
+  }
+  
+  .footer-column .fab {
+    color: #64748b;
+  }
+  
+  .footer-bottom {
+    color: #64748b;
+  }
+  
+  .copyright {
+    color: #475569;
+  }
+  
+  .copyright span {
+    color: #475569;
+  }
+  
+  .copyright a {
+    color: #333;
+  }
+  
+  .copyright a:hover {
+    color: #64748b;
+    text-decoration: underline;
+  }
+}
+
+/* 暗色模式支持 */
+html.dark-theme {
+  .footer {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px) saturate(100%);
+    -webkit-backdrop-filter: blur(10px) saturate(100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    color: #ffffff;
+  }
+  
+  .footer-top {
+    border-bottom-color: #34495e;
+  }
+  
+  .footer-column h4 {
+    color: yellow;
+    border-bottom-color: #3498db;
+  }
+  
+  .footer-column ul {
+    color: white;
+  }
+  
+  .footer-column li {
+    color: white;
+  }
+  
+  .footer-column a {
+    color: white;
+  }
+  
+  .footer-column a:hover {
+    color: yellow;
+    text-decoration: none;
+  }
+  
+  .footer-column .fab {
+    color: #3498db;
+  }
+  
+  .footer-bottom {
+    color: #bdc3c7;
+  }
+  
+  .copyright {
+    color: white;
+  }
+  
+  .copyright span {
+    color: white;
+  }
+  
+  .copyright a {
+    color: yellow;
+  }
+  
+  .copyright a:hover {
+    color: #ffdd33;
+    text-decoration: underline;
+  }
+}

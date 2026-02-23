@@ -1,0 +1,286 @@
+<!--首页文章的组件-->
+<style>
+
+</style>
+<%
+var theme = theme
+var max_len = theme.index.max_content_len
+%>
+<div class="blog_main_box">
+    <!--            :style={width:modeFlag?'80%':'70%',marginLeft:modeFlag?'10%':''} -->
+    <!--    <div class="blog_left_box"-->
+    <!--         style="width: 98%;padding-left: 1%;display: flex;flex-wrap: wrap;height: fit-content;align-items: center;"-->
+    <!--    >-->
+
+    <div class="blog_left_box"
+    >
+        <% posts.each(post=>{ %>
+            <!-- :style={width:i%2===0?'45%':'45%',aspectRatio:i%2===0?'2':'2'} -->
+
+            <div class="blog_commend">
+                <div class="blog_commend_inner">
+                    <a href="<%= url_for(post.path) %>" class="blog_commend_a">
+                        <%
+                        if(theme.index.show_post_img){
+                        %>
+                            <img class="blog_commend_img" src="<%= getRandomImg() %>" alt=""/>
+                        <% } %>
+                        <div class="blog_commend_img_mask" style=""></div>
+                    </a>
+                    <div class="blog_title_div" style="pointer-events: none;">
+                        <a class="blog_title_a" href="<%= url_for(post.path) %>"
+                           style="color: white;">
+                            <div class="blog_title_value">
+                                <%= post.title.length > 25 ? post.title.slice(0, 25) + '...' : post.title %>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="blog_summary_div" style="pointer-events: none;">
+                        <a class="blog_summary_a" href="<%= url_for(post.path) %>" ,
+                           style="color: white;">
+                            <div class="blog_summary_value" style="">
+                                <% if (post.excerpt) {    let post_excerpt = post.excerpt.replace(/<[^>]*>/g, '')
+                                %>
+                                <%= post_excerpt.length > 50 ? post_excerpt.slice(0, 50) + '...' : post_excerpt %>
+                                <!-- 过滤摘要中的HTML标签 -->
+                                <% } else {
+                                    let post_content = post.content.replace(/<[^>]*>/g, '')
+                                %>
+                                <%= post_content.length > 50 ? post_content.slice(0, 50) + '...' : post_content %>
+                                <!-- 过滤正文HTML并截取 -->
+                                <% } %>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- blog post tags -->
+                    <% if(post.tags.length > 0 || post.categories.length > 0){ %>
+                        <div class="blog_tag">
+
+                            <!--                        <div style="position: absolute;top: 0;filter: blur(1px);width: 100%;">-->
+                            <!--                        </div>-->
+
+                            <% if(post.tags.length > 0){ %>
+                                <div style="margin: 4px 8px;display: inline-block;">
+                                    <i class="icon tags" style="color: orangered;"></i>
+                                    <% post.tags.each((tag, index)=>{if(index < 2){ %>
+                                        <span style="margin-right:6px;">
+                    <a href="<%= url_for(tag.path) %>" style="color: white;"><%= tag.name %></a>
+                  </span>
+                                    <% }}) %>
+                                </div>
+                            <% } %>
+                            <% if(post.categories.length > 0){ %>
+                                <div style="margin: 4px 8px;display: inline-block;">
+                                    <i class="icon folder open" style="color: yellowgreen;"></i>
+                                    <% post.categories.each((category, index)=>{if(index < 2){ %>
+                                        <span style="margin-right:6px;">
+                    <a href="<%= url_for(category.path) %>" style="color: white;"><%= category.name %></a>
+                  </span>
+                                    <% }}) %>
+                                </div>
+                            <% } %>
+
+                        </div>
+
+                    <% } %>
+                    <!-- blog post postTime -->
+                    <!--                        <div class="blog_time" style="">-->
+                    <!--                            <div class="blog_time_div" style="">-->
+                    <!--                                <i class="icon time"></i>-->
+                    <!--                                {{blog.postTime}}-->
+                    <!--                            </div>-->
+                    <!--                        </div>-->
+                </div>
+            </div>
+        <%
+        }) %>
+
+    </div>
+</div>
+<style>
+
+    .blog_main_box {
+        /*width: var(--w);*/
+        /*margin-left: calc((100% - var(--w)) / 2);*/
+        width: 100% !important;
+        margin-left: unset !important;
+        justify-content: center;
+        display: flex;
+        flex-wrap: wrap;
+        min-height: 600px;
+    }
+
+    .blog_left_box {
+        width: <%= theme.index.index_post_w ==null?'86%':theme.index.index_post_w%>;
+        display: flex;
+        flex-wrap: wrap;
+        height: fit-content;
+        align-items: center;
+        margin: 0 auto;
+    }
+
+    .blog_commend {
+        /*position: relative;*/
+        /*margin: 10px;*/
+        /*border-radius: 4px;*/
+        /*overflow: hidden;*/
+        /*aspect-ratio: 1;*/
+        aspect-ratio: 16/9 !important;
+        /*width: 50% !important;*/
+        width: <%= theme.index.blog_commend_w==null?'33.3333% ':theme.index.blog_commend_w %> !important;
+        /*width: 25% !important;*/
+        padding: 0 10px 20px 10px;
+        aspect-ratio: <%=theme.index.aspect_ratio%> !important;
+    }
+
+    .blog_commend_inner {
+        position: relative;
+        border-radius: 8px !important;
+        overflow: hidden;
+        width: 100%;
+        /*height: 100%;*/
+        aspect-ratio: <%=theme.index.aspect_ratio%> !important;
+
+    }
+
+    /*推荐文章的封面图片*/
+    .blog_commend_img {
+        width: 100%;
+        /*aspect-ratio: 1;*/
+        height: 100%;
+
+        object-fit: cover;
+        transition: all .3s ease-in-out;
+    }
+
+
+    .blog_tag {
+        position: absolute;
+        bottom: 0;
+        padding: 3px;
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        border-radius: 0 8px 8px 0;
+        /*backdrop-filter: saturate(100%) blur(4px) grayscale(30%);*/
+        backdrop-filter: saturate(200%) blur(3px) opacity(60%);
+        background-color: rgba(0, 0, 0, .4);
+
+        backdrop-filter: unset !important;
+        background-color: unset !important;
+    }
+
+    .blog_title_div {
+        position: absolute;
+        top: 0;
+        padding: 8px;
+        text-align: center;
+    }
+
+    .blog_title_value {
+        /*font-size: 1.8em;*/
+        /*padding: 10px;*/
+        font-size: 20px;
+        font-weight: bold;
+        padding: 8px;
+        color: yellow;
+    }
+
+    .blog_summary_div {
+        position: absolute;
+        top: 0;
+        padding: 8px;
+        margin-top: 2.2em;
+        color: white;
+    }
+
+    .blog_summary_value {
+        /*font-size: 1.4em;*/
+        /*padding: 10px;*/
+        /*line-height: 1.6em;*/
+
+        font-size: 16px;
+        padding: 4px 6px;
+        line-height: 24px;
+    }
+
+    .blog_commend_img:hover {
+        transform: scale(1.1);
+        transition: all .3s ease-in-out;
+    }
+
+    .blog_commend_img_mask {
+        width: 100%;
+        height: 100%;
+        /*aspect-ratio: 4;*/
+        position: absolute;
+        top: 0;
+        /*backdrop-filter: saturate(100%) blur(1px) grayscale(30%);*/
+        backdrop-filter: saturate(100%) blur(<%=theme.index.img_mask_filter==null?1:theme.index.img_mask_filter%>px) opacity(<%=theme.index.img_mask_opacity==null?'30%':theme.index.img_mask_opacity%>);
+        /*background-color: rgba(0, 0, 0, 0.4);*/
+        transition: all .2s ease-in-out;
+    }
+
+    .blog_commend_img_mask:hover {
+        background-color: rgba(0, 0, 0, 0.5);
+        transition: all .2s ease-in-out;
+    }
+
+    .blog_commend_a:hover > .blog_commend_img {
+        transform: scale(1.1);
+        transition: all .3s ease-in-out;
+    }
+
+    .blog_time {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        padding: 6px;
+        color: white;
+        font-size: 1.2em;
+        border-radius: 8px 0 0 8px;
+        backdrop-filter: saturate(100%) blur(4px) grayscale(30%);
+    }
+
+    .blog_time_div {
+        display: inline-block;
+        float: right;
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 768px) {
+        .blog_commend {
+            width: 100% !important;
+            padding: 0 5px 15px 5px;
+        }
+
+        .blog_title_value {
+            font-size: 18px !important;
+            padding: 6px !important;
+        }
+
+        .blog_summary_value {
+            font-size: 14px !important;
+            padding: 3px 5px !important;
+            line-height: 20px !important;
+        }
+
+        .blog_tag {
+            font-size: 13px !important;
+        }
+    }
+
+    /* 平板适配 */
+    @media (min-width: 769px) and (max-width: 1024px) {
+        .blog_commend {
+            width: 50% !important;
+        }
+    }
+
+    /* 手机适配 */
+    @media (max-width: 768px) {
+        .blog_left_box {
+            width: 98%;
+        }
+    }
+</style>

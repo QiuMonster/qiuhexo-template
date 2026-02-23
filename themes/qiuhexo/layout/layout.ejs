@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="<%= config.language %>">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/img/q2.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= page.title ? page.title + ' | ' : '' %>
+        <%= config.title %>
+    </title>
+    <!-- 统一引入在线版本的 semantic 样式 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+
+    <!-- 公共 CSS（如主题样式、第三方库） -->
+    <link rel="stylesheet" href="<%= url_for('/css/main.css') %>">
+    <!-- 引入Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- 引入Prism代码高亮样式 -->
+    <!-- <link rel="stylesheet" href="<%= url_for('/js/prism/prism-dark.min.css') %>"> -->
+    <link rel="stylesheet" href="<%= url_for('/css/prism.css') %>">
+
+    <!-- 主题初始化脚本 -->
+    <script>
+        // 页面加载时立即检查主题偏好，避免闪烁
+        (function () {
+            const currentTheme = localStorage.getItem('theme');
+            const themeColor = '<%= theme.theme_color %>';
+            const isLight = currentTheme === 'light' || (!currentTheme && themeColor === 'light');
+
+            // 设置body类
+            document.documentElement.classList.add(isLight ? 'light-theme' : 'dark-theme');
+        })();
+    </script>
+</head>
+
+<body style="<% if(theme.layout.bg.use){ %>background-image: url(<%= theme.layout.bg.url %>);
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;<% }else{ %> background:transparent;<% } %>
+        ">
+
+<!-- 公共导航栏 -->
+<!--<nav class="navbar">-->
+<!--    <a href="<%= url_for('/') %>" class="logo"><%= config.title %></a>-->
+<!--    <div class="nav-links">-->
+<!--        <a href="<%= url_for('/archives') %>">归档</a>-->
+<!--        <a href="<%= url_for('/tags') %>">标签</a>-->
+<!--        <a href="<%= url_for('/categories') %>">分类</a>-->
+<!--    </div>-->
+<!--</nav>-->
+<%- partial('header') %>
+<%- partial('_components/head_loading') %>
+
+<!-- 子模板内容插入位置 -->
+<main class="content" id="layout_main">
+    <%- body %> <!-- 关键占位符：子模板内容在此渲染 -->
+</main>
+
+<!-- 侧标导航按钮 -->
+<div class="side-navigation">
+    <!-- 增强动画的返回顶部按钮 -->
+    <a href="javascript:void(0);" class="back-to-top" title="返回顶部" aria-label="返回顶部">
+        <i class="fas fa-angle-up"></i>
+    </a>
+
+    <!-- 下滑按钮 -->
+    <a href="javascript:void(0);" class="scroll-down" title="下滑" aria-label="下滑">
+        <i class="fas fa-angle-down"></i>
+    </a>
+
+    <!-- 亮色/暗色模式切换按钮 -->
+    <button class="theme-toggle" title="切换主题" aria-label="切换主题">
+        <i class="fas fa-moon"></i>
+    </button>
+</div>
+
+
+<!-- 公共页脚 -->
+<!--<footer class="footer">-->
+<!--    <p>&copy; <%= new Date().getFullYear() %> <%= config.author %> | 基于 Hexo 构建</p>-->
+<!--</footer>-->
+<%- partial('_partial/footer') %>
+
+<script>
+    // 在主布局底部或单独 JS 文件中添加
+    // document.addEventListener('DOMContentLoaded', () => {
+    //     const backToTop = document.querySelector('.back-to-top');
+    //     window.addEventListener('scroll', () => {
+    //         if (window.scrollY > 300) {
+    //             backToTop.classList.add('active');
+    //         } else {
+    //             backToTop.classList.remove('active');
+    //         }
+    //     });
+    // });
+
+    // 增加返回顶部的过渡动画
+    document.addEventListener('DOMContentLoaded', () => {
+        const backToTop = document.querySelector('.back-to-top');
+
+        if (backToTop) {
+            // 监听滚动事件，控制按钮显示/隐藏
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) { // 滚动300px后显示
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+            });
+
+            // 点击按钮时平滑滚动到顶部
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth' // 关键：启用平滑滚动
+                });
+            });
+        }
+        
+        // 下滑按钮功能
+        const scrollDown = document.querySelector('.scroll-down');
+        if (scrollDown) {
+            // 点击按钮时平滑滚动到页面底部
+            scrollDown.addEventListener('click', () => {
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: 'smooth' // 关键：启用平滑滚动
+                });
+            });
+        }
+    });
+</script>
+<!-- 公共 JS（如全局脚本） -->
+<script src="<%= url_for('/js/main.js') %>"></script>
+<!--实现丝滑滚动-->
+<script src="<%= url_for('/js/smooth.min.js') %>"></script>
+<script>
+    // 初始化smooth-scroll实例，控制自定义滚动容器
+    // const scroll = new SmoothScroll('#smoothContainer a[href*="#"]', {
+    const scroll = new SmoothScroll('#layout_main', {
+        speed: 800, // 滚动速度（毫秒）
+        offset: 60, // 导航栏高度
+        easing: 'easeInOutCubic', // 缓动函数
+        updateURL: true, // 更新URL中的hash
+        header: '.navbar', // 固定头部选择器
+        emitEvents: true // 启用事件监听
+    });
+
+    // 可选：监听滚动事件
+    // scroll.on('scrollStart', (event) => {
+    //     console.log('滚动开始');
+    // });
+
+    // scroll.on('scrollStop', (event) => {
+    //     console.log('滚动结束');
+    // });
+
+    // 处理原生滚动条事件（鼠标滚轮、键盘等）
+
+    // const container = document.getElementById('smoothContainer');
+    // container.addEventListener('wheel', (e) => {
+    //     e.preventDefault();
+
+    //     // 获取当前滚动位置
+    //     const currentScroll = container.scrollTop;
+
+    //     // 根据滚轮方向计算新位置
+    //     const newScroll = currentScroll + (e.deltaY > 0 ? 100 : -100);
+
+
+    //     // 使用smooth-scroll API平滑滚动
+    //     scroll.animateScroll(newScroll, container);
+    // }, {
+    //     passive: false
+    // });
+
+    // 处理键盘导航
+    document.addEventListener('keydown', (e) => {
+        const key = e.keyCode;
+        const step = 100;
+
+        // 方向键和PageUp/Down/Home/End
+        if ([37, 38, 39, 40, 33, 34, 35, 36].includes(key)) {
+            e.preventDefault();
+
+            const currentScroll = container.scrollTop;
+            let newScroll = currentScroll;
+
+            switch (key) {
+                case 38: // 上
+                    newScroll -= step;
+                    break;
+                case 40: // 下
+                    newScroll += step;
+                    break;
+                case 33: // PageUp
+                    newScroll -= container.clientHeight * 0.9;
+                    break;
+                case 34: // PageDown
+                    newScroll += container.clientHeight * 0.9;
+                    break;
+                case 35: // End
+                    newScroll = container.scrollHeight - container.clientHeight;
+                    break;
+                case 36: // Home
+                    newScroll = 0;
+                    break;
+            }
+
+            // 确保滚动范围在有效区间内
+            newScroll = Math.max(0, Math.min(newScroll, container.scrollHeight - container.clientHeight));
+
+            // 使用smooth-scroll API平滑滚动
+            scroll.animateScroll(newScroll, container);
+        }
+    });
+</script>
+<!-- 统一引入本地版本的 jQuery 和在线版本的 semantic.js -->
+<script src="<%= url_for('/lib/jquery/jquery.min.js') %>"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
+
+<script>
+    // 主题切换功能
+    document.addEventListener('DOMContentLoaded', function () {
+
+
+        const themeToggle = document.querySelector('.theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        // 初始化图标状态
+        function initIcon() {
+            const isLight = document.documentElement.classList.contains('light-theme');
+            themeIcon.classList.remove(isLight ? 'fa-moon' : 'fa-sun');
+            themeIcon.classList.add(isLight ? 'fa-sun' : 'fa-moon');
+        }
+
+        // 切换主题
+        themeToggle.addEventListener('click', function () {
+            const isLight = document.documentElement.classList.contains('light-theme');
+
+            // 更新documentElement的类
+            document.documentElement.classList.remove(isLight ? 'light-theme' : 'dark-theme');
+            document.documentElement.classList.add(isLight ? 'dark-theme' : 'light-theme');
+
+            // 更新图标
+            themeIcon.classList.remove(isLight ? 'fa-sun' : 'fa-moon');
+            themeIcon.classList.add(isLight ? 'fa-moon' : 'fa-sun');
+
+            // 保存主题偏好
+            localStorage.setItem('theme', isLight ? 'dark' : 'light');
+        });
+
+        // 初始化图标
+        initIcon();
+    });
+</script>
+</body>
+
+</html>

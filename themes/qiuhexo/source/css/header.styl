@@ -1,0 +1,422 @@
+body, html {
+  padding: 0;
+  margin: 0;
+}
+
+/* 全局隐藏移动端菜单，只在移动端媒体查询内显示 */
+.mobile-menu {
+  display: none !important;
+}
+
+/* 头像显示控制 */
+.mobile-avatar {
+  display: none;
+}
+
+.desktop-avatar {
+  display: block;
+}
+
+/* 移动端导航菜单样式 */
+.mobile-menu-item {
+  margin-bottom: 15px;
+}
+
+.mobile-menu-item a {
+  color: #fef404;
+  text-decoration: none;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.mobile-menu-item a:hover {
+  color: white;
+}
+
+/* 移动端二级菜单 */
+.mobile-submenu {
+  margin-left: 20px;
+  margin-top: 10px;
+  display: none;
+}
+
+.mobile-submenu.active {
+  display: block;
+}
+
+.mobile-submenu-item {
+  margin-bottom: 10px;
+}
+
+.mobile-submenu-item a {
+  font-size: 1em;
+  font-weight: normal;
+}
+
+:root
+  // 导航栏默认高度
+  --qh_header_h: 50px;
+  // 右侧头像默认大小
+  --qb_h_r_avatar_h: 45px;
+  --qb_h_r_avatar_mt: calc((var(--qh_header_h) - var(--qb_h_r_avatar_h)));
+
+
+.qb_header {
+  width: 100%;
+  height: var(--qh_header_h);
+  display: flex;
+  align-content center;
+  justify-content center;
+  grid-template-columns: 20% 60% 20%;
+  background-color: rgba(0, 0, 0, 0.4);
+  //backdrop-filter: saturate(100%) blur(10px) grayscale(30%);
+  backdrop-filter: saturate(100%) blur(4px) opacity (60%);
+  //position sticky;
+  position: fixed;
+  top 0;
+  z-index 99;
+  /* 过渡动画：Y轴平移 + 透明度 */
+  transition: transform 0.3s ease-in-out, opacity 0.2s ease;
+  /* 初始状态：显示（未隐藏） */
+  transform: translateY(0);
+  opacity: 1;
+  //border-radius 10px
+
+}
+
+.qb_header-c {
+  width 60%;
+  display: flex;
+  align-items: center;
+  //justify-content: center;
+}
+
+.qb_header_c_prop_div
+  position: absolute;
+  transition: .3s;
+  display: none;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+
+.qb_header-item {
+  padding: 0 10px;
+}
+
+.qb_header-item-a {
+  text-decoration: none;
+  color: rgb(255, 255, 0);
+}
+
+.qb_header-item-a:hover {
+  color: wheat;
+}
+
+.qb_h_l
+  width 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+.qb_h_l_sign
+  color: #fef404;
+  font-weight: bold;
+  font-family: sans-serif;
+
+.qb_h_r
+  width 10%;
+  display: flex;
+  align-item: center;
+  //justify-content: center;
+  flex-wrap: wrap;
+
+.qb_h_r_avatar
+  border-radius: 50%;
+  height: var(--qb_h_r_avatar_h);
+  margin-top var(--qb_h_r_avatar_mt);
+
+
+/*去除滚动下面的黑色透明背景*/
+
+body ::-webkit-scrollbar-track {
+  background: none !important;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .qb_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+  }
+  
+  .qb_header-c {
+    display: none;
+  }
+  
+  .qb_h_l {
+    width: auto;
+    justify-content: flex-start;
+  }
+  
+  .qb_h_r {
+    width: auto;
+  }
+  
+  .qb_h_l_sign {
+    font-size: 0.9em;
+    margin-left: 10px !important;
+  }
+  
+  /* 移动端导航菜单 */
+  .mobile-menu {
+    position: fixed;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: saturate(100%) blur(10px);
+    z-index: 98;
+    padding: 20px;
+    display: none !important;
+  }
+  
+  .mobile-menu.active {
+    display: block !important;
+  }
+  
+  /* 确保头像在移动端靠右显示 */
+  .qb_h_r {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  
+  /* 移动端头像显示控制 */
+  .mobile-avatar {
+    display: block;
+  }
+  
+  .desktop-avatar {
+    display: none;
+  }
+}
+
+/* 收藏夹的按钮样式 */
+
+.header_collect_btn {
+  /*background-color: transparent !important;*/
+  width: 100% !important;
+  margin: 0 !important;
+  border-style: none !important;
+  border-radius: 0 !important;
+  text-align: left !important;
+}
+
+.header_collect_btn_light {
+  background-color: rgba(0, 255, 255, 0.5) !important;
+}
+
+.header_collect_btn:hover {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  color: whitesmoke !important;
+}
+
+/* 内联样式迁移 */
+.qb_h_l a {
+  margin-left: 20px;
+}
+
+.qb_h_l_sign {
+  margin-left: 20px;
+}
+
+.hover_div {
+  position: relative;
+}
+
+.hover_div a {
+  color: black;
+}
+
+.hover_div .ui.button {
+  background-color: transparent !important;
+  padding: 10px;
+  margin: 10px;
+  color: yellow;
+  font-weight: bold;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ui.buttons.vertical {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.desktop-avatar a {
+  color: black;
+}
+
+.qb_h_r_avatar {
+  transform: scaleX(-1);
+}
+
+.mobile-avatar .qb_h_r_avatar {
+  cursor: pointer;
+}
+
+/* 亮色模式支持 */
+html.light-theme {
+  .qb_header {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: saturate(100%) blur(4px) opacity(90%);
+  }
+  
+  .qb_h_l_sign {
+    color: #333;
+  }
+  
+  .hover_div a {
+    color: #333;
+  }
+  
+  .hover_div .ui.button {
+    color: #333;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  
+  .hover_div .ui.button:hover {
+    background-color: transparent !important;
+  }
+  
+  .desktop-avatar a {
+    color: #333;
+  }
+  
+  .mobile-menu {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  
+  .mobile-menu-item a {
+    color: #333;
+  }
+  
+  .mobile-menu-item a:hover {
+    color: #666;
+  }
+  
+  .header_collect_btn {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    color: #333 !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .header_collect_btn:hover {
+    background-color: rgba(0, 0, 0, 0.1) !important;
+    color: #333 !important;
+  }
+  
+  .qb_header_c_prop_div {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .ui.buttons.vertical {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+  }
+  
+  .qb_header-item-a {
+    color: #333;
+  }
+  
+  .qb_header-item-a:hover {
+    color: #666;
+  }
+}
+
+/* 暗色模式支持 */
+html.dark-theme {
+  .qb_header {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: saturate(100%) blur(4px) opacity(60%);
+  }
+  
+  .qb_h_l_sign {
+    color: #fef404;
+  }
+  
+  .hover_div a {
+    color: #fff;
+  }
+  
+  .hover_div .ui.button {
+    color: yellow;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  
+  .hover_div .ui.button:hover {
+    background-color: transparent !important;
+  }
+  
+  .desktop-avatar a {
+    color: #fff;
+  }
+  
+  .mobile-menu {
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .mobile-menu-item a {
+    color: #fef404;
+  }
+  
+  .mobile-menu-item a:hover {
+    color: white;
+  }
+  
+  .header_collect_btn {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  }
+  
+  .header_collect_btn:hover {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+  }
+  
+  .qb_header_c_prop_div {
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ui.buttons.vertical {
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 8px;
+  }
+  
+  .qb_header-item-a {
+    color: rgb(255, 255, 0);
+  }
+  
+  .qb_header-item-a:hover {
+    color: wheat;
+  }
+}

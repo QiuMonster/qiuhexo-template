@@ -1,0 +1,52 @@
+<div class="about-container">
+    <!-- 个人信息头部 -->
+    <div class="profile-header">
+        <img src="<%= theme.about.avatar %>" alt="<%= theme.author %>" class="avatar">
+        <div class="basic-info">
+            <h1 class="name"><%= theme.author %></h1>
+            <p class="position"><%= theme.about.position %></p>
+            <div class="social-links">
+                <% theme.about.social.forEach(link => { %>
+                    <a href="<%= link.url %>" class="social-link" target="_blank">
+                        <i class="<%= link.icon %>"></i>
+                    </a>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+
+    <!-- 个人简介 -->
+    <div class="section">
+        <h2 class="section-title"><%= __('口头禅') %></h2>
+        <p class="slogan"><%= theme.about.slogan %></p>
+    </div>
+    <div class="section">
+        <h2 class="section-title"><%= __('自述') %></h2>
+        <p class="bio"><%= theme.about.bio %></p>
+    </div>
+
+    <!-- 技能展示 -->
+    <% if (theme.about.skills && theme.about.skills.length > 0) { %>
+        <div class="section">
+            <h2 class="section-title"><%= __('我的技能') %></h2>
+            <div class="skills-list">
+                <% theme.about.skills.forEach(skill => { %>
+                    <span class="skill-item"><%= skill %></span>
+                <% }) %>
+            </div>
+        </div>
+    <% } %>
+
+    <!-- 联系方式 -->
+    <div class="section">
+        <h2 class="section-title"><%= __('我的联系方式') %></h2>
+        <ul class="contact-list">
+            <% theme.about.contacts.forEach(contact => { %>
+                <li>
+                    <i class="<%= contact.icon %> contact-icon"></i>
+                    <%= contact.text %>
+                </li>
+            <% }) %>
+        </ul>
+    </div>
+</div>

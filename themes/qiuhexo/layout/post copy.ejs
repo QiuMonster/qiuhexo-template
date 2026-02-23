@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="<%= config.language %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= page.title %> | <%= config.title %></title>
+
+    <!-- GitHub Markdown CSS -->
+    <!--    <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.2.0/github-markdown.min.css">--> 
+
+    <!-- highlight.js 主题样式 -->
+    <!--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/<%= theme.highlight_style || 'github-dark' %>.min.css">--> 
+
+    <!-- markdown-it 核心库 -->
+    <!--    <script src="https://cdn.bootcdn.net/ajax/libs/markdown-it/13.0.0/markdown-it.js"></script>--> 
+    <link rel="stylesheet" href="<%= url_for('/lib/markdown-it/github-markdown-5.2.0.min.css') %>">
+
+    <script src="<%= url_for('/lib/markdown-it/markdown-it-13.0.0.js') %>"></script>
+    <!-- highlight.js 核心库 -->
+    <!--    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>--> 
+
+    <!-- 添加语言支持（可选） -->
+    <!--    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/go.min.js"></script>--> 
+    <!--    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>--> 
+
+    <style>
+        .markdown-body pre {
+            padding: 1em;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        body {
+            /*background-color: #0f172a!important;*/
+        }
+        
+        /* 文章页面布局 */
+        #qb_post {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        #qb_post_div_a {
+            flex: 0 0 15%;
+            min-width: 200px;
+            position: sticky;
+            top: 60px;
+            height: 100%;
+            transition: all .3s ease;
+        }
+        
+        #qb_post_a {
+            max-height: 800px;
+            overflow-y: scroll;
+        }
+        
+        #qb_post_l {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        #qb_post_r {
+            flex: 0 0 25%;
+            min-width: 200px;
+        }
+        
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            #qb_post {
+                flex-direction: column;
+                padding: 10px;
+            }
+            
+            #qb_post_div_a {
+                display: none; /* 在移动端隐藏侧边导航 */
+            }
+            
+            #qb_post_l {
+                flex: 1 1 100%;
+                min-width: unset;
+                width: 100% !important;
+                order: 0; /* 确保在移动端显示在上方 */
+            }
+            
+            #qb_post_r {
+                flex: 1 1 100%;
+                min-width: unset;
+                order: 1; /* 确保在移动端显示在下方 */
+            }
+            
+            .post-title {
+                font-size: 1.8em !important;
+            }
+            
+            .post-meta {
+                font-size: 0.9em !important;
+            }
+            
+            .markdown-body {
+                padding: 10px !important;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="<%= url_for('/css/post.css') %>">
+    <link rel="stylesheet" href="<%= url_for('/css/prism.css') %>">
+    <!-- jQuery -->
+    <script src="<%= url_for('/js/jquery.min.js') %>"></script>
+    <script src="<%= url_for('/js/prism.js') %>"></script>
+
+
+</head>
+<body>
+
+<%
+const post = page
+%>
+<div id="post">
+    <%- partial('_components/post/post_header') %>
+
+    <div id="qb_post" style="">
+        <!--      标题锚点  -->
+        <div id="qb_post_div_a">
+            <div id="qb_post_a" style="max-height: 800px;overflow-y: scroll;">
+            </div>
+        </div>
+
+
+        <div id="qb_post_l">
+            <article class="post" style="color: white;">
+                <!-- 文章标题（默认元数据） -->
+                <h1 class="post-title" style="text-align: center;font-size: 2.2em;font-weight: bold;"><%= post.title %></h1>
+
+                <div class="post-meta" style="    text-align: center;
+    font-size: 1em;">
+                    <div style="line-height: 30px;">作者=><%=config.author%></div>
+                    <!-- 发布时间（默认元数据，格式化为 YYYY-MM-DD） -->
+                    <span class="post-date">
+                <i class="fa fa-calendar"></i>
+                发布于 <%= post.date.format('YYYY-MM-DD') %>
+            </span>
+
+                    <!-- 最后更新时间（需在 Front-Matter 中手动定义，或通过 hexo-generator-update 插件自动生成） -->
+                    <% if (post.updated) { %>
+                        <span class="post-updated">
+                    <i class="fa fa-pencil"></i>
+                    最后更新 <%= post.updated.format('YYYY-MM-DD') %>
+                </span>
+                    <% } %>
+
+                    <!-- 分类（默认元数据，可能有多个） -->
+                    <% if (post.categories.length) { %>
+                        <span class="post-categories">
+                    <i class="fa fa-folder-open"></i>
+                    分类：
+                            <% post.categories.each(function(category, index) { %>
+                                <a style="text-decoration: none;color: yellow;" href="<%= url_for(category.path) %>"><%= category.name %></a><% if (index !== post.categories.length - 1) { %>
+                                    , <% } %>
+                            <% }) %>
+                        </span>
+                    <% } %>
+
+                    <!-- 标签（默认元数据，可能有多个） -->
+                    <% if (post.tags.length) { %>
+                        <span class="post-tags">
+                    <i class="fa fa-tags"></i>
+                    标签：
+                            <% post.tags.each(function(tag, index) { %>
+                                <a style="text-decoration: none;color: yellow;" href="<%= url_for(tag.path) %>"><%= tag.name %></a><% if (index !== post.tags.length - 1) { %>
+                                    , <% } %>
+                            <% }) %>
+                        </span>
+                    <% } %>
+
+                    <!-- 自定义元数据示例：封面图（需在 Front-Matter 中定义 cover: '图片路径'） -->
+                    <% if (post.cover) { %>
+                        <div class="post-cover">
+                            <img src="<%= url_for(post.cover) %>" alt="<%= post.title %> 封面图">
+                        </div>
+                    <% } %>
+
+                    <!-- 自定义元数据示例：作者（需在 Front-Matter 中定义 author: '张三'） -->
+                    <% if (post.author) { %>
+                        <span class="post-author">
+                    <i class="fa fa-user"></i>
+                    作者：<%= post.author %>
+                </span>
+                    <% } %>
+                </div>
+
+            </article>
+
+
+            <div style="min-height: 800px;">
+                <div class="markdown-body" id="content"
+                     style="padding: 20px 20px;margin: 10px 0;border-radius: 10px;background-color:transparent;color: white;"></div>
+            </div>
+
+            <div style="margin:0 0 20px 10px;">
+                    <span>
+<i class="icon tags" style="color: orangered;"></i>
+                        <% post.tags.each(function(tag, index) { %>
+                            <span
+                                    style="margin-right:6px;background-color:rgba(0,0,0,0.5);border-radius: 4px;padding: 4px 8px;
+backdrop-filter: saturate(100%) blur(4px) grayscale(30%);">
+                       <a href="<%= url_for(tag.path) %>" style="color: white;"><%= tag.name %></a>
+                     </span>
+                        <% }) %>
+
+                    </span>
+                <span style="display: block;margin-top: 20px;">
+                         <i class="icon folder open" style="color: yellowgreen;"></i>
+
+                    <% post.categories.each(function(category, index) { %>
+                        <span style="margin-right:6px;border-radius: 4px;padding: 4px 8px;
+backdrop-filter: saturate(100%) blur(4px) grayscale(30%);background-color:rgba(0,0,0,0.5);">
+                    <a href="<%= url_for(category.path) %>"
+                       style="color: white;"><%= category.name %></a>
+                  </span>
+                    <% }) %>
+
+                </span>
+            </div>
+
+            <%- partial('_components/post/post_prev_next') %>
+
+        </div>
+        <div id="qb_post_r">
+
+            <%- partial('_components/post/post_right_box', {
+                config: {sign: {show: false, text: 'QiuMonster世界第一！'}}
+            }) %>
+            <!--            <div style="height: 300px;margin: 10px 0;padding: 10px;background-color:hotpink;border-radius: 4px;"></div>--> 
+            <!--            <div style="height: 300px;margin: 10px 0;padding: 10px;background-color:#59e05f;border-radius: 4px;"></div>--> 
+            <!--            <div style="height: 300px;margin: 10px 0;padding: 10px;background-color:#59dce0;border-radius: 4px;"></div>--> 
+        </div>
+    </div>
+
+
+</div>
+<%
+// 提取 Front Matter 内容（可选校验）
+const frontMatterRegex = /^---\s*([\s\S]*?)---\s*/;
+const match = page.raw.match(frontMatterRegex);
+const hasValidFrontMatter = match && match[1].includes('title:'); // 校验是否包含 title
+
+// 仅当存在有效 Front Matter 时移除，否则保留全文
+const postContent = hasValidFrontMatter
+        ? '\n' + page.raw.replace(frontMatterRegex, '')
+        : page.raw;
+%>
+<!-- 原始 Markdown 数据 -->
+<script id="raw-md" type="text/markdown">
+        <%- postContent %>
+
+</script>
+<script>
+    // 配置 markdown-it
+    const md = window.markdownit({
+        html: true,
+        highlight: function (str, lang) {
+            // 使用 Prism 进行代码高亮
+            if (lang && Prism.languages[lang]) {
+                try {
+                    return `<pre class="language-${lang}"><code class="language-${lang}">` +
+                        Prism.highlight(str, Prism.languages[lang], lang) +
+                        '</code></pre>';
+                } catch (__) {
+                }
+            }
+            // 未指定语言时
+            return `<pre><code>${str}</code></pre>`;
+        }
+    });
+
+    // 渲染内容
+    const rawContent = document.getElementById('raw-md').textContent;
+
+    let html = md.render(rawContent);
+
+    // 添加a锚点样式
+    let data = addHeadingAnchors(html)
+
+    document.getElementById('content').innerHTML = data.html
+
+
+    // 通过 ids 生成对应的a标签
+    console.log('data.ids:', data.ids)
+    console.log('data.headings_data:', data.headings_data)
+
+    generateLinksFromIds(data.headings_data, {containerId: 'qb_post_a'})
+    // document.getElementById('content').innerHTML = md.render(rawContent);
+
+    // 初始化高亮（处理动态加载的内容）
+    document.querySelectorAll('pre code').forEach((el) => {
+        Prism.highlightElement(el);
+    });
+
+
+    /**
+     * 根据ID数组生成a标签并插入指定元素
+     * @param {string[]} ids - ID数组（如 ['section1', 'section2']）
+     * @param {object} options - 配置项
+     * @param {string} [options.containerId='div_0'] - 目标容器的ID
+     * @param {string} [options.className='nav-link'] - a标签的类名
+     * @param {string} [options.prefix='#'] - href前缀（默认锚点链接）
+     * @returns {void}
+     */
+    function generateLinksFromIds(headings_data, options = {}) {
+        const {
+            containerId = '',
+            className = 'nav-link',
+            prefix = '#'
+        } = options;
+
+        // 获取目标容器
+        const container = document.getElementById(containerId);
+        if (!container) {
+            console.error(`未找到ID为 ${containerId} 的容器元素`);
+            return;
+        }
+
+        let index = 1
+        // 生成a标签HTML字符串
+        const linksHtml = headings_data.map(item => {
+            // 转义特殊字符（防止XSS）
+            const escapedId = escapeHtml(item.id);
+            const escapedHref = `${prefix}${escapedId}`;
+
+            const title = item.title
+            return `
+
+ <a href="${escapedHref}" style="text-decoration: none;color: black;font-weight: bold;display: block;" class="${className}" data-target="${escapedId}">
+            <div style="padding: 4px 6px;margin: 4px 0;background-color:rgba(0,0,0,.0);color: whitesmoke;border-radius: 4px;display: inline-block;">
+ ${index++}.${title.slice(0, 9)}
+</div>
+            </a>
+
+        `;
+        }).join('\n');
+
+        // 插入到容器内（默认覆盖原有内容，可修改为追加）
+        container.innerHTML = linksHtml;
+    }
+
+    /**
+     * 辅助函数：转义HTML特殊字符
+     * @param {string} str - 原始字符串
+     * @returns {string} 转义后的字符串
+     */
+    function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+
+    /**
+     * 为 HTML 中的标题元素（h1-h6）添加唯一 ID 并生成锚点链接
+     * @param {string} html - 原始 HTML 字符串
+     * @returns {{ids: *[],headings_data: *[], html: string}} 处理后的 HTML 字符串
+     */
+    function addHeadingAnchors(html) {
+        // 用于记录已生成的 slug，确保唯一性
+        const slugCount = {};
+
+        // 解析 HTML 为 DOM 对象
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+
+        // 选择所有标题元素（h1-h6）
+        const headings = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
+
+        let ids = []
+        let headings_data = []
+        headings.forEach(heading => {
+            // 生成标题的 slug（唯一 ID 基础）
+            // const rawText = heading.textContent.trim();
+            // const baseSlug = generateSlug(rawText);
+            // let slug = baseSlug;
+            //
+            // // 处理重复 slug（添加序号后缀）
+            // if (slugCount[baseSlug]) {
+            //     slugCount[baseSlug]++;
+            //     slug = `${baseSlug}-${slugCount[baseSlug]}`;
+            // } else {
+            //     slugCount[baseSlug] = 1;
+            // }
+            let id = generateCustomUUID(12)
+
+            // 设置标题 ID
+            heading.id = id;
+
+            ids.push(id)
+            headings_data.push({
+                id: id,
+                title: heading.innerText
+            })
+            // // 创建锚点链接元素
+            // const anchor = doc.createElement('a');
+            // anchor.href = `#${slug}`;
+            // anchor.className = 'heading-anchor';
+            // anchor.textContent = '#';
+            // anchor.setAttribute('aria-label', `跳转到 ${rawText} 部分`);
+            //
+            // // 将锚点插入标题内容末尾（可根据需求调整位置）
+            // heading.appendChild(anchor);
+        });
+
+        // 将修改后的 DOM 转换回 HTML 字符串
+        const serializer = new XMLSerializer();
+        return {html: serializer.serializeToString(doc), ids: ids, headings_data: headings_data};
+    }
+
+    /**
+     * 辅助函数：将文本转换为 URL 友好的 slug
+     * @param {string} text - 原始文本
+     * @returns {string} 处理后的 slug
+     */
+    function generateSlug(text) {
+        return text
+            .toLowerCase()
+            .trim()
+            .replace(/[^\w\s-]/g, '') // 移除特殊字符（除字母、数字、空格、连字符）
+            .replace(/[\s_-]+/g, '-') // 替换空格/连续连字符为单个连字符
+            .replace(/^-+|-+$/g, ''); // 移除首尾连字符
+    }
+
+    /**
+     * 生成指定长度的安全随机字符串（类似 UUID 但长度可自定义）
+     * @param {number} [length=32] - 生成字符串的长度（默认32位，类似 UUID 原始长度）
+     * @param {object} [options] - 配置项
+     * @param {string} [options.charset='hex'] - 字符集（'hex'|'base64'|'alphanumeric'|自定义字符串）
+     * @returns {string} 指定长度的随机字符串
+     */
+    function generateCustomUUID(length = 32, options = {}) {
+        const {charset = 'hex'} = options;
+        let charSet = getCharSet(charset);
+        let bytesNeeded = Math.ceil(length * Math.log2(charSet.length) / 8); // 根据字符集计算所需字节数
+
+        // 生成安全随机字节（至少取 length 长度的2倍，避免碰撞）
+        const bytes = new Uint8Array(Math.max(bytesNeeded, length * 2));
+        window.crypto.getRandomValues(bytes);
+
+        // 转换字节为字符
+        let result = '';
+        for (let i = 0; i < length; i++) {
+            // 取模确保索引在字符集范围内
+            const index = bytes[i] % charSet.length;
+            result += charSet[index];
+        }
+        return result;
+    }
+
+    /**
+     * 辅助函数：根据字符集名称返回字符数组
+     * @param {string} charset - 字符集名称或自定义字符串
+     * @returns {string[]} 字符数组
+     */
+    function getCharSet(charset) {
+        switch (charset) {
+            case 'hex':
+                return [...'0123456789abcdef']; // 十六进制（默认）
+            case 'base64':
+                return [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'];
+            case 'alphanumeric':
+                return [...'0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+            default:
+                return [...new Set(charset.split(''))]; // 自定义字符集（去重）
+        }
+    }
+
+
+</script>
+
+<!-- FancyBox CSS -->
+<!--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />--> 
+<link rel="stylesheet" href="<%= url_for('/js/fancybox/jquery.fancybox.min.css') %>">
+<!-- FancyBox JS -->
+<script src="<%= url_for('/js/fancybox/jquery.fancybox.min.js') %>"></script>
+<script src="<%= url_for('/js/fancybox.js') %>"></script>
+</body>
+</html>

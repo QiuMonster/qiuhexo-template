@@ -1,0 +1,17 @@
+<header>
+    <h1><%= config.title %></h1>
+    <nav>
+        <ul>
+            <li><a href="/"><%= __("menu.home") %></a></li>
+            <li>
+                <select onchange="window.location.href=this.value">
+                    <% Object.keys(config.language).forEach(function(lang) { %>
+                        <option value="<%= url_for(lang) %>" <%= lang === page.lang ? 'selected' : '' %>>
+                            <%= lang %>
+                        </option>
+                    <% }); %>
+                </select>
+            </li>
+        </ul>
+    </nav>
+</header>

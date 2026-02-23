@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= page.title %></title>
+</head>
+<body>
+
+<!--tag数据的详情页-->
+<div class="tag-page" style="margin-top: 60px;">
+
+<!--    style="position: sticky;top: 60px;z-index: 99;background-color:white;border-radius: 0 0 10px 10px;"-->
+    <div >
+        <%- partial('_components/category_tag_btn', {categories: site.tags}) %>
+    </div>
+    <%- partial('_components/index_post', {
+        posts: page.posts
+    }) %>
+</div>
+</body>
+</html>

@@ -1,0 +1,299 @@
+/* 归档页面样式 */
+#archives {
+  padding-bottom: 100px;
+}
+
+.archive-year {
+  width: 86%;
+  margin: auto;
+}
+
+.archive-year-title {
+  font-size: 25px;
+  padding-top: 30px;
+  margin: 20px 10px;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.archive-month {
+  /*padding-left: 5%;*/
+}
+
+.archive-month-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 10px;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.archive-posts {
+  /*width: 95%;*/
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.blog_commend {
+  aspect-ratio: 16/9;
+  width: 33.3333%;
+  padding: 0 10px 20px 10px;
+}
+
+.blog_commend_inner {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+
+/*推荐文章的封面图片*/
+.blog_commend_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all .3s ease-in-out;
+}
+
+.blog_title_div {
+  position: absolute;
+  top: 0;
+  padding: 4px 4px;
+  pointer-events: none;
+}
+
+.blog_title_value {
+  font-size: 20px;
+  font-weight: bold;
+  padding: 8px;
+}
+
+.blog_summary_div {
+  position: absolute;
+  top: 0;
+  padding: 8px 8px;
+  margin-top: 2em;
+  pointer-events: none;
+}
+
+.blog_summary_value {
+  font-size: 16px;
+  padding: 4px 6px;
+  line-height: 24px;
+}
+
+.blog_commend_img:hover {
+  transform: scale(1.1);
+  transition: all .3s ease-in-out;
+}
+
+.blog_commend_img_mask {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  transition: all .2s ease-in-out;
+}
+
+.blog_commend_img_mask:hover {
+  background-color: rgba(0, 0, 0, 0.5);
+  transition: all .2s ease-in-out;
+}
+
+.blog_commend_a:hover > .blog_commend_img {
+  transform: scale(1.1);
+  transition: all .3s ease-in-out;
+}
+
+.blog_tag {
+  position: absolute;
+  bottom: 0;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 0 8px 8px 0;
+ /* backdrop-filter: saturate(100%) blur(4px) grayscale(30%);
+  backdrop-filter: saturate(200%) blur(3px) opacity(60%);
+  background-color: rgba(0, 0, 0, .4); */
+  background-color:unset!important;
+}
+
+.blog-tag-group {
+  margin: 4px 6px;
+  display: inline-block;
+}
+
+.blog-tag-icon {
+  color: orangered;
+}
+
+.blog-tag-item {
+  margin-right: 6px;
+}
+
+.blog-category-group {
+  margin: 4px 6px;
+  display: inline-block;
+}
+
+.blog-category-icon {
+  color: yellowgreen;
+}
+
+.blog-category-item {
+  margin-right: 6px;
+}
+
+.blog_time {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 6px;
+  color: white;
+  font-size: 1.2em;
+  border-radius: 8px 0 0 8px;
+  backdrop-filter: saturate(100%) blur(4px) grayscale(30%);
+}
+
+.blog_time_div {
+  display: inline-block;
+  float: right;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  #archives {
+    padding-bottom: 60px;
+  }
+  
+  .archive-year {
+    padding:0 auto;
+    width:95%;
+  }
+  
+  .archive-month {
+    padding-left: 0;
+  }
+  
+  .blog_commend {
+    width: 100%;
+    aspect-ratio: 16/9;
+    padding: 0 0 20px 0;
+  }
+  
+  .blog_commend_inner {
+    aspect-ratio: 16/9;
+  }
+  
+  .blog_title_value {
+    font-size: 18px;
+    padding: 6px;
+  }
+  
+  .blog_summary_value {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+/* 亮色模式支持 */
+html.light-theme {
+  #archives {
+    color: #1e293b;
+  }
+  
+  .archive-year-title {
+    color: #333;
+    text-shadow: none;
+  }
+  
+  .archive-month-title {
+    color: #333;
+    text-shadow: none;
+  }
+  
+  .blog_title_div {
+    color: white;
+  }
+  
+  .blog_title_a {
+    color: white;
+  }
+  
+  .blog_summary_div {
+    color: white;
+  }
+  
+  .blog_summary_a {
+    color: white;
+  }
+  
+  .blog_tag {
+    color: white;
+    background-color: rgba(0, 0, 0, .4);
+  }
+  
+  .blog-tag-item a {
+    color: white;
+  }
+  
+  .blog-category-item a {
+    color: white;
+  }
+  
+  .blog_commend_img_mask {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+  
+  .blog_commend_img_mask:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* 暗色模式支持 */
+html.dark-theme {
+  #archives {
+    color: #f8fafc;
+  }
+  
+  .archive-year-title {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  
+  .archive-month-title {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  
+  .blog_title_a {
+    color: white;
+  }
+  
+  .blog_summary_a {
+    color: white;
+  }
+  
+  .blog_tag {
+    color: white;
+    background-color: rgba(0, 0, 0, .4);
+  }
+  
+  .blog-tag-item a {
+    color: white;
+  }
+  
+  .blog-category-item a {
+    color: white;
+  }
+  
+  .blog_commend_img_mask {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+  
+  .blog_commend_img_mask:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+}
