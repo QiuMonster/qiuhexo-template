@@ -158,6 +158,35 @@
             color: white !important;
         }
 
+        /*新增文章下的标签和分类的亮色暗色适配*/
+        .post_tag {
+            margin-right: 6px;
+            /*background-color: rgba(255, 255, 255, 0.5);*/
+            border-radius: 4px;
+            padding: 4px 8px;
+            /*backdrop-filter: saturate(100%) blur(4px) grayscale(30%);*/
+            box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .post_tag_a {
+            color: black;
+        }
+
+
+
+        html.dark-theme .post_tag {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: saturate(100%) blur(4px) grayscale(30%);
+        }
+
+        html.dark-theme .post_tag_a {
+            color: white;
+        }
+        html.dark-theme .post_tag_a:hover {
+            color: yellow;
+        }
+
+
         /* 移动端适配 */
         @media (max-width: 768px) {
             #post_meta1 {
@@ -313,21 +342,21 @@
                         overflow: hidden;
                         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
                     }
-                    
+
                     #post_meta_desktop td, #post_meta_mobile td {
                         padding: 12px 15px;
                         border-bottom: 1px solid rgba(0, 0, 0, 0.1);
                     }
-                    
+
                     #post_meta_desktop tr:last-child td, #post_meta_mobile tr:last-child td {
                         border-bottom: none;
                     }
-                    
+
                     .justify-col {
                         font-weight: bold;
                         width: 120px;
                     }
-                    
+
                     /* 图片响应式样式，解决横向图片在移动端向右偏移的问题 */
                     .markdown-body img {
                         max-width: 100% !important;
@@ -336,90 +365,94 @@
                         margin: 10px auto !important;
                         box-sizing: border-box !important;
                     }
-                    
+
                     /* 图片容器样式 */
                     .markdown-body figure {
                         margin: 1em 0 !important;
                         max-width: 100% !important;
                     }
-                    
+
                     .markdown-body figure img {
                         max-width: 100% !important;
                     }
-                    
+
                     /* 图片链接样式 */
                     .markdown-body a img {
                         border: none !important;
                         text-decoration: none !important;
                     }
-                    
+
                     /* 设备适配 */
                     @media (max-width: 768px) {
                         /* 移动端显示 post_meta_mobile，隐藏 post_meta_desktop */
                         #post_meta_mobile {
                             display: table;
                         }
-                        
+
                         #post_meta_desktop {
                             display: none;
                         }
-                        
+
                         #post_meta_mobile td {
                             padding: 10px;
                         }
-                        
+
                         .justify-col {
                             width: 100px;
                         }
-                        
+
                         /* 移动端图片样式 */
                         .markdown-body img {
                             max-width: 100% !important;
                             height: auto !important;
                         }
                     }
-                    
+
                     @media (min-width: 769px) {
                         /* 电脑端显示 post_meta_desktop，隐藏 post_meta_mobile */
                         #post_meta_desktop {
                             display: table;
                         }
-                        
+
                         #post_meta_mobile {
                             display: none;
                         }
                     }
-                    
+
                     /* 亮色模式适配 */
                     html.light-theme {
-                        #post_meta_desktop, #post_meta_mobile {
-                            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-                        }
-                        
-                        #post_meta_desktop td, #post_meta_mobile td {
-                            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-                            color: #1e293b;
-                        }
-                        
-                        .justify-col {
-                            color: #334155;
-                        }
+
+                    #post_meta_desktop, #post_meta_mobile {
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
                     }
-                    
+
+                    #post_meta_desktop td, #post_meta_mobile td {
+                        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                        color: #1e293b;
+                    }
+
+                    .justify-col {
+                        color: #334155;
+                    }
+
+                    }
+
                     /* 暗色模式适配 */
                     html.dark-theme {
-                        #post_meta_desktop, #post_meta_mobile {
-                            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-                        }
-                        
-                        #post_meta_desktop td, #post_meta_mobile td {
-                            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-                            color: white;
-                        }
-                        
-                        .justify-col {
-                            color: #e2e8f0;
-                        }
+
+                    #post_meta_desktop, #post_meta_mobile {
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+                    }
+
+                    #post_meta_desktop td, #post_meta_mobile td {
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                        color: white;
+                    }
+
+                    .justify-col {
+                        color: #e2e8f0;
+                    }
+
                     }
                 </style>
 
@@ -459,9 +492,8 @@
                             <span>
                                 <i class="icon tags" style="color: orangered;"></i>
                                 <% post.tags.each(function(tag, index) { if(index < 2){ %>
-                                    <span style="margin-right:6px;background-color:rgba(0,0,0,0.5);border-radius: 4px;padding: 4px 8px;
-backdrop-filter: saturate(100%) blur(4px) grayscale(30%);">
-                                        <a href="<%= url_for(tag.path) %>" style="color: white;">
+                                    <span class="post_tag">
+                                        <a class="post_tag_a" href="<%= url_for(tag.path) %>">
                                             <%= tag.name %>
                                         </a>
                                     </span>
@@ -472,9 +504,8 @@ backdrop-filter: saturate(100%) blur(4px) grayscale(30%);">
                                 <i class="icon folder open" style="color: yellowgreen;"></i>
 
                     <% post.categories.each(function(category, index) { if(index < 2){ %>
-                        <span style="margin-right:6px;border-radius: 4px;padding: 4px 8px;
-backdrop-filter: saturate(100%) blur(4px) grayscale(30%);background-color:rgba(0,0,0,0.5);">
-                                        <a href="<%= url_for(category.path) %>" style="color: white;">
+                        <span class="post_tag">
+                                        <a class="post_tag_a" href="<%= url_for(category.path) %>">
                                             <%= category.name %>
                                         </a>
                                     </span>
@@ -486,16 +517,20 @@ backdrop-filter: saturate(100%) blur(4px) grayscale(30%);background-color:rgba(0
             <!-- 版权声明 -->
             <div class="copyright-notice">
                 <p>
-                    <i class="icon copyright"></i> 
-                    <strong>版权属于：</strong> <%= post.author || config.author %>
+                    <i class="icon copyright"></i>
+                    <strong>版权属于：</strong> <a href="<%= url_for(theme.personal_site) %>" target="_blank">
+                        <%= post.author || theme.author %>
+                    </a>
                 </p>
                 <p>
-                    <i class="icon linkify"></i> 
-                    <strong>本文链接：</strong> <a href="<%= url_for(post.path) %>" target="_blank"><%= url_for(post.path) %></a>
+                    <i class="icon linkify"></i>
+                    <strong>本文链接：</strong> <a href="<%= url_for(post.path) %>"
+                                              target="_blank"><%= url_for(post.path) %></a>
                 </p>
                 <p>
-                    <i class="icon creative commons"></i> 
-                    <strong>作品采用 </strong> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议</a> <strong>进行许可</strong>
+                    <i class="icon creative commons"></i>
+                    <strong>作品采用 </strong> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">知识共享署名-非商业性使用-相同方式共享
+                        4.0 国际许可协议</a> <strong>进行许可</strong>
                 </p>
             </div>
 
@@ -531,6 +566,9 @@ const postContent = hasValidFrontMatter ? '\n' + page.raw.replace(frontMatterReg
 <!-- 原始 Markdown 数据 -->
 <script id="raw-md" type="text/markdown">
         <%- postContent %>
+
+
+
 
 
 

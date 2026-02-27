@@ -30,7 +30,7 @@
             <!--                        </div>-->
 
             <div class="hover_div" onmouseenter="hover(this)" onmouseleave="leave(this)">
-                <a href="<%= theme.menu[key].url %>">
+                <a href="<%= format_prefix_sub_path(theme.sub_path) %><%= theme.menu[key].url %>">
                     <button class="ui button">
                         <%= theme.menu[key].title %>
                     </button>
@@ -91,7 +91,7 @@
 <div class="mobile-menu" id="mobileMenu">
     <% for (var key in theme.menu) { %>
         <div class="mobile-menu-item">
-            <a href="<%= theme.menu[key].url %>"><%= theme.menu[key].title %></a>
+            <a href="<%= format_prefix_sub_path(theme.sub_path) %><%= theme.menu[key].url %>"><%= theme.menu[key].title %></a>
             <% if (theme.menu[key].children && theme.menu[key].children.length > 0) { %>
                 <div class="mobile-submenu" id="submenu-<%= key %>">
                     <% theme.menu[key].children.forEach(sub_menu=>{ %>
@@ -113,13 +113,13 @@
         // 移动端头像点击触发导航菜单
         const mobileAvatar = document.getElementById('mobileAvatar');
         const mobileMenu = document.getElementById('mobileMenu');
-        
+
         if (mobileAvatar && mobileMenu) {
             // 移动端头像点击事件
             mobileAvatar.addEventListener('click', () => {
                 mobileMenu.classList.toggle('active');
             });
-            
+
             // 点击菜单项后关闭菜单
             const mobileMenuItems = mobileMenu.querySelectorAll('a');
             mobileMenuItems.forEach(item => {
@@ -145,7 +145,7 @@
             const qb_post_div_a = document.getElementById('qb_post_div_a')
             // 控制post的载体对象样式
             const qb_post = document.getElementById('qb_post')
-            
+
             // 检测是否为移动端
             const isMobile = window.innerWidth <= 768;
 

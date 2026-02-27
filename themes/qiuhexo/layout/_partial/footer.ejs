@@ -55,13 +55,20 @@
     <div class="footer-bottom">
         <div class="container">
             <div class="copyright">
-                <span>&copy; <%= new Date().getFullYear() %> <a href="https://gitee.com/qiustudio/qiuhexo">
-                            <%= config.title %>
+                <span>&copy; <%= new Date().getFullYear() %> <a href="<%=theme.gitee_url%>">
+                            <%= theme.title %>
                         </a> 保留所有权利</span>
                 <span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a>
                     | 作者：<a href="https://qiumonster.com" target="_blank" rel="noopener">
-                        <%= config.author %>
-                    </a></span>
+                        <%= theme.author %>
+                    </a>
+                    | 个人博客：<a href="https://blog.qiumonster.com" target="_blank" rel="noopener">
+                         <%= theme.blog %>
+                    </a>
+                | QIUHEXO模板 <a href="<%=theme.gitee_url1%>">
+                           qiuhexo-template
+                        </a>
+                </span>
             </div>
         </div>
     </div>

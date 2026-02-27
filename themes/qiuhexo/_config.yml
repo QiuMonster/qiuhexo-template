@@ -1,8 +1,22 @@
 language:
   default: zh-CN
   switch: true
-favicon: source/img/favicon.png
+favicon: /img/favicon.png
 theme_color: dark # 色彩模式 dark 暗色 light 亮色 默认暗色
+# Site
+title: QIUHEXO
+blog: QiuBlog
+subtitle: 'QiuMonster开发的Hexo主题'
+description: '一个简约、美观、响应式的 Hexo 主题模板'
+author: QiuMonster
+personal_site: https://qiumonster.com
+gitee_url: https://gitee.com/qiustudio/hexo-theme-qiuhexo
+gitee_url1: https://gitee.com/qiustudio/qiuhexo-template
+url: https://blog.qiumonster.com
+# sub_path 此属性是用于当你想不开二级域名的情况下使用的
+#  例如你想使用https://域名.com/subpath 这种方式访问时须配置 否则静态资源的访问会收到影响
+#sub_path: /qiuhexo  #当在主题外的 _config.yml 中配置了 root属性时，subpath 值须与 root一致
+sub_path: '' # /qiuhexo  #当在主题外的 _config.yml 中配置了 root属性时，subpath 值须与 root一致
 #menu: # 菜单
 #  home: /  # 主页
 #  archives: /archives  # 归档

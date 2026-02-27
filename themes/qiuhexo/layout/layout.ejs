@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/img/q2.png">
+    <link rel="icon" type="image/svg+xml" href="/<%=format_sub_path_no_slice(theme.sub_path)%><%=theme.favicon%>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
         <%= page.title ? page.title + ' | ' : '' %>
@@ -11,11 +11,13 @@
     </title>
     <!-- 统一引入在线版本的 semantic 样式 -->
     <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/semantic-ui/2.5.0/semantic.min.css">
+<!--    <link rel="stylesheet" href="https://unpkg.com/semantic-ui@2.5.0/dist/semantic.min.css">-->
 
     <!-- 公共 CSS（如主题样式、第三方库） -->
     <link rel="stylesheet" href="<%= url_for('/css/main.css') %>">
     <!-- 引入Font Awesome -->
     <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!--    <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">-->
     <!-- 引入Prism代码高亮样式 -->
     <!-- <link rel="stylesheet" href="<%= url_for('/js/prism/prism-dark.min.css') %>"> -->
     <link rel="stylesheet" href="<%= url_for('/css/prism.css') %>">
@@ -117,7 +119,7 @@
                 });
             });
         }
-        
+
         // 下滑按钮功能
         const scrollDown = document.querySelector('.scroll-down');
         if (scrollDown) {
@@ -218,6 +220,7 @@
 </script>
 <!-- 统一引入本地版本的 jQuery 和在线版本的 semantic.js -->
 <script src="<%= url_for('/lib/jquery/jquery.min.js') %>"></script>
+<!--<script src="https://unpkg.com/semantic-ui@2.5.0/dist/semantic.min.js"></script>-->
 <script src="https://cdn.bootcdn.net/ajax/libs/semantic-ui/2.5.0/semantic.min.js"></script>
 
 <script>

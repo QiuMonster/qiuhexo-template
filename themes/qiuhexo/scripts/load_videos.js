@@ -2,15 +2,96 @@
 const fs = require('fs');
 const path = require('path');
 
+// 将字符串地址处理成 qiuhexo/ 的形式
+function format_sub_path(path) {
+    // 1. 获取主题配置中的 sub_path，不存在则设为空字符串
+    let subPath = path;
+    if (subPath === undefined || subPath === null || subPath === '') {
+        return '';
+    }
+
+    // 2. 转为字符串并移除开头的所有 /
+    let formatted = String(subPath).replace(/^\/+/, '');
+
+    // 3. 如果处理后非空，确保结尾有一个 /；如果为空则保持空
+    if (formatted) {
+        formatted = formatted.replace(/\/+$/, '') + '/';
+    }
+
+    return formatted;
+}
+// 无两边的 /
+hexo.extend.helper.register('format_sub_path_no_slice', function(customPath) {
+    // 1. 不传参数直接返回空字符串
+    if (customPath === undefined || customPath === null) {
+        return '';
+    }
+
+    // 2. 转为字符串并判空
+    let formatted = String(customPath).trim();
+    if (formatted === '') {
+        return '';
+    }
+
+    // 3. 移除开头和结尾所有的 /，只保留中间的核心路径
+    formatted = formatted.replace(/^\/+/, '').replace(/\/+$/, '');
+
+    console.log('formatted:',formatted)
+    // 4. 处理移除后为空的情况（比如传入的是 '/' 或 '//'）
+    return formatted === '' ? '' : formatted;
+});
+// 将字符串地址处理成 qiuhexo/ 的形式
+hexo.extend.helper.register('format_sub_path', function (subPath) {
+// 1. 获取主题配置中的 sub_path，不存在则设为空字符串
+    if (subPath === undefined || subPath === null || subPath === '') {
+        return '';
+    }
+
+    // 2. 转为字符串并移除开头的所有 /
+    let formatted = String(subPath).replace(/^\/+/, '');
+
+    // 3. 如果处理后非空，确保结尾有一个 /；如果为空则保持空
+    if (formatted) {
+        formatted = formatted.replace(/\/+$/, '') + '/';
+    }
+
+    return formatted;
+});
+
+// 将字符串路径处理为 /qiuhexo 的格式
+hexo.extend.helper.register('format_prefix_sub_path', function (pathStr) {
+    // 1. 判断传入的参数是否存在，不存在/为空则返回空字符串
+    if (pathStr === undefined || pathStr === null || pathStr === '') {
+        return '';
+    }
+
+    // 2. 转为字符串，统一处理格式
+    let formatted = String(pathStr);
+
+    // 3. 移除开头所有的 /，再统一添加一个 /（确保开头仅有一个 /）
+    formatted = '/' + formatted.replace(/^\/+/, '');
+
+    // 4. 移除结尾所有的 /（确保结尾无 /）
+    formatted = formatted.replace(/\/+$/, '');
+
+    // 5. 特殊情况：如果处理后只剩一个 /（比如传入的是 '/' 或 '//'），返回空字符串
+    return formatted === '/' ? '' : formatted;
+});
+
 function get_resources(type, ...sub_paths) {
 
     // 初始化图片路径数组
     const imagePaths = [];
-    [hexo.source_dir, hexo.theme_dir+'source//'].forEach(dir => {
-        console.log('dir:'+dir)
+    let sub_path = format_sub_path(hexo.theme.config.sub_path);
+    // console.log('sub_path', sub_path);
+    // console.log('hexo.theme', hexo.theme);
+    // console.log('hexo.theme.config', hexo.theme.config);
+
+    [hexo.source_dir, hexo.theme_dir + 'source//'].forEach(dir => {
+        // console.log('dir:' + dir)
         for (let i = 0; i < sub_paths.length; i++) {
             const imageDir = dir + sub_paths[i];
-            console.log('imageDir:' + imageDir)
+            // console.log('imageDir:' + imageDir)
 
             // 安全检查：目录是否存在
             if (fs.existsSync(imageDir)) {
@@ -20,7 +101,7 @@ function get_resources(type, ...sub_paths) {
                 // 筛选图片文件（支持常见格式）
                 files.forEach(file => {
                     if (file.isFile() && check_images(file.name, type)) {
-                        imagePaths.push(sub_paths[i] + '/' + file.name);
+                        imagePaths.push(sub_path + sub_paths[i] + '/' + file.name);
                     }
                 });
             }
@@ -41,7 +122,7 @@ function get_resources(type, ...sub_paths) {
 hexo.extend.helper.register('getRandomImg', () => {
     // console.log(' hexo plugin example');
     // let siteImages = get_resources('image', 'img', 'imgs', 'image', 'images', 'image//bg', 'images//bg')
-    const siteImages = get_resources('image','image//bg', 'images//bg')
+    const siteImages = get_resources('image', 'image//bg', 'images//bg')
     return siteImages.length > 0
         ? '/' + siteImages[Math.floor(Math.random() * siteImages.length)]
         : null;
@@ -83,10 +164,10 @@ hexo.extend.filter.register('before_generate', function () {
 
 
     // const imagePaths = get_resources('image', 'images/posts')
-    const imagePaths = get_resources('image','image//bg', 'images//bg')
+    const imagePaths = get_resources('image', 'image//bg', 'images//bg')
     //  const imagePaths = get_resources('image', 'img', 'imgs', 'image', 'images', 'image//bg', 'images//bg')
 
-    console.log(imagePaths);
+    // console.log(imagePaths);
     hexo.locals.set('siteImages', imagePaths);
     // D:\projects\qiublog-hexo\qiuhexo-template\themes\qiuhexo\source\images\bg
     // D:\projects\qiublog-hexo\qiuhexo-template\themes\qiuhexo\source//images//bg
