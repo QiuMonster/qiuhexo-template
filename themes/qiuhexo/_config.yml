@@ -15,8 +15,8 @@ gitee_url1: https://gitee.com/qiustudio/qiuhexo-template
 url: https://blog.qiumonster.com
 # sub_path 此属性是用于当你想不开二级域名的情况下使用的
 #  例如你想使用https://域名.com/subpath 这种方式访问时须配置 否则静态资源的访问会收到影响
-#sub_path: /qiuhexo  #当在主题外的 _config.yml 中配置了 root属性时，subpath 值须与 root一致
-sub_path: '' # /qiuhexo  #当在主题外的 _config.yml 中配置了 root属性时，subpath 值须与 root一致
+#root: /qiuhexo/  #当在主题外的 _config.yml 中配置了 root属性时，subpath 值须与 root一致
+root: '' # /qiuhexo  #当在主题外的 _config.yml 中配置了 root属性时，subpath 值须与 root一致
 #menu: # 菜单
 #  home: /  # 主页
 #  archives: /archives  # 归档

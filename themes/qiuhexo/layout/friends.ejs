@@ -163,7 +163,7 @@
         <% theme.friends.forEach(friend => { %>
             <a href="<%= friend.url %>" class="friend-link" target="_blank" rel="noopener">
                 <div class="friend-card">
-                    <img src="<%= friend.avatar %>" alt="<%= friend.name %>" class="friend-avatar">
+                    <img src="<%= my_url(friend.avatar) %>" alt="<%= friend.name %>" class="friend-avatar">
                     <div class="friend-info">
                         <h3 class="friend-name"><%= friend.name %></h3>
                         <p class="friend-bio"><%= friend.bio %></p>

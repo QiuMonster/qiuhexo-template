@@ -74,8 +74,6 @@
 <!--</div>-->
 
 
-
-
 <div class="blog_detail_right_box" style="">
 
     <%
@@ -104,13 +102,12 @@
 
 
     const siteImages = site.siteImages
- // console.log('site.siteImages:',site.siteImages)
+    // console.log('site.siteImages:',site.siteImages)
 
-// 随机选择一个视频（处理空数组情况）
-// let randomImg = '/'+ siteImages.length > 0
-//         ? siteImages[Math.floor(Math.random() * siteImages.length)]
-//         : null;
-
+    // 随机选择一个视频（处理空数组情况）
+    // let randomImg = '/'+ siteImages.length > 0
+    //         ? siteImages[Math.floor(Math.random() * siteImages.length)]
+    //         : null;
     %>
 
     <!-- 仅当有推荐文章时渲染 background-color: rgba(0, 0, 0, .2);backdrop-filter: saturate(100%) blur(10px) grayscale(30%);padding: 10px;-->
@@ -119,17 +116,24 @@
         <%
         if (randomPosts.length > 0) {
         randomPosts.forEach(post=>{
+
+        // console.log('post.path:', post.path, 'typeof:', typeof post.path)
+
+        %>
+        <% if (post && typeof post.path === 'string') {
+            // console.log('最终URL：', safe_url_for(post.path))
+        console.log('format_sub_path(theme.sub_path)+post.path',format_sub_path(theme.sub_path)+post.path)
         %>
             <div style="position: relative;border-radius: 4px;overflow: hidden;aspect-ratio: 2.4;margin: 5px 0 ;"
             >
-                <a href="/<%= post.path %>" class="blog_commend_a">
+                <a href="<%= my_url(post.path) %>" class="blog_commend_a">
                     <!--                  post.cover -->
                     <img class="blog_commend_img" src="<%= getRandomImg() %>" alt=""/>
                     <div class="blog_commend_img_mask" style=""></div>
                 </a>
                 <div style="position: absolute;top: 0;padding: 4px 8px;border-radius: 8px;
                     backdrop-filter: saturate(100%) blur(1.5px) grayscale(30%);pointer-events: none;">
-                    <a href="/<%= post.path %>" style="color: white;">
+                    <a href="<%=  my_url(post.path)%>" style="color: white;">
                         <div style="font-size: 15px;">
                             <%= post.title.slice(0, 10) %>
                         </div>
@@ -140,6 +144,7 @@
                     </a>
                 </div>
             </div>
+        <%}%>
         <% })
         } %>
     </div>
@@ -147,14 +152,14 @@
     <!-- <div style="margin-top: 10px;height: 500px;background-color:pink;position: sticky;top: 60px;"> -->
 
 
-        <!--          评论模块 todo 重新进行设计 目标更加轻量化，简洁，实时高效 -->
-        <!--                <div th:replace="/blog/blog_comment"></div>-->
-        <!--                <el-scrollbar style="height: 100%;">-->
-        <!--                    <div style="display: flex;" v-for="i in 20">-->
-        <!--                        <div><img src="/static/image/2.jpg" style="width: 35px;border-radius:50%;aspect-ratio: 1;" alt=""/></div>-->
-        <!--                        <div>这是一个评论测试{{i}}</div>-->
-        <!--                    </div>-->
-        <!--                </el-scrollbar>-->
+    <!--          评论模块 todo 重新进行设计 目标更加轻量化，简洁，实时高效 -->
+    <!--                <div th:replace="/blog/blog_comment"></div>-->
+    <!--                <el-scrollbar style="height: 100%;">-->
+    <!--                    <div style="display: flex;" v-for="i in 20">-->
+    <!--                        <div><img src="/static/image/2.jpg" style="width: 35px;border-radius:50%;aspect-ratio: 1;" alt=""/></div>-->
+    <!--                        <div>这是一个评论测试{{i}}</div>-->
+    <!--                    </div>-->
+    <!--                </el-scrollbar>-->
 
 
     <!-- </div> -->
@@ -184,7 +189,8 @@
         position: absolute;
         margin-left: -25px;
     }
-     .blog_commend_img {
+
+    .blog_commend_img {
         width: 100%;
         aspect-ratio: 2.4;
         object-fit: cover;
@@ -209,7 +215,7 @@
         background-color: rgba(0, 0, 0, 0.5);
         transition: all .2s ease-in-out;
     }
-    
+
     /* 电脑端样式 - 实现sticky定位 */
     @media (min-width: 993px) {
         .blog_detail_right_box {
@@ -218,7 +224,7 @@
             height: fit-content;
         }
     }
-    
+
     /* 移动端样式 */
     @media (max-width: 992px) {
         .blog_detail_right_box {
@@ -228,63 +234,67 @@
             flex-direction: column;
             position: static;
         }
-        
+
         /* 推荐文章项目 */
         .blog_detail_right_box > div:first-of-type {
             width: 100%;
         }
-        
+
         /* 推荐文章卡片 */
         .blog_detail_right_box > div:first-of-type > div:not(:first-child) {
             width: 100%;
             margin: 10px 0;
         }
     }
-    
+
     /* 亮色模式支持 */
     html.light-theme {
-        /* 推荐文章标题 */
-        .blog_detail_right_box > div:first-of-type > div:first-child {
-            color: black !important;
-        }
-        
-        /* 图片遮罩 */
-        .blog_commend_img_mask {
-            /* background-color: rgba(0, 0, 0, 0.3); */
-            background-color: unset !important;
-        }
-        
-        .blog_commend_img_mask:hover {
-            background-color: rgba(0, 0, 0, 0.5);
-        }
-        
-        /* 推荐文章卡片文字颜色 - 精确选择路径 */
-        .blog_detail_right_box > div:first-of-type > div:not(:first-child) > div > a {
-            color: white !important;
-        }
-        
-        /* 确保标题和摘要文字都是黑色 */
-        .blog_detail_right_box > div:first-of-type > div:not(:first-child) > div > a > div {
-            color: white !important;
-        }
+
+    /* 推荐文章标题 */
+    .blog_detail_right_box > div:first-of-type > div:first-child {
+        color: black !important;
     }
-    
+
+    /* 图片遮罩 */
+    .blog_commend_img_mask {
+        /* background-color: rgba(0, 0, 0, 0.3); */
+        background-color: unset !important;
+    }
+
+    .blog_commend_img_mask:hover {
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    /* 推荐文章卡片文字颜色 - 精确选择路径 */
+    .blog_detail_right_box > div:first-of-type > div:not(:first-child) > div > a {
+        color: white !important;
+    }
+
+    /* 确保标题和摘要文字都是黑色 */
+    .blog_detail_right_box > div:first-of-type > div:not(:first-child) > div > a > div {
+        color: white !important;
+    }
+
+    }
+
     /* 暗色模式支持 */
     html.dark-theme {
-        .blog_detail_right_box > div:first-of-type > div:first-child {
-            color: white;
-        }
-        
-        .blog_commend_img_mask {
-            background-color: rgba(0, 0, 0, 0.3);
-        }
-        
-        .blog_commend_img_mask:hover {
-            background-color: rgba(0, 0, 0, 0.5);
-        }
-        
-        .blog_detail_right_box > div:first-of-type > div:not(:first-child) > a {
-            color: white;
-        }
+
+    .blog_detail_right_box > div:first-of-type > div:first-child {
+        color: white;
+    }
+
+    .blog_commend_img_mask {
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+
+    .blog_commend_img_mask:hover {
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .blog_detail_right_box > div:first-of-type > div:not(:first-child) > a {
+        color: white;
+    }
+
     }
 </style>

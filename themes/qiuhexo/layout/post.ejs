@@ -255,7 +255,30 @@
 
 <body>
 
-<% const post = page %>
+<% const post = page
+
+// 1. 获取所有已发布文章（转换为数组）
+const allPosts = site.posts.sort('-date').toArray();
+
+// 2. 过滤当前文章（避免推荐自己）
+const currentPostPath = page.path;
+const filteredPosts = allPosts.filter(post => post.path !== currentPostPath);
+
+// 3. 随机打乱数组（Fisher-Yates 洗牌算法）
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+const shuffledPosts = shuffleArray(filteredPosts);
+
+// 4. 选取前 3 篇作为推荐（可自定义数量）
+const recommendCount = 3;
+const randomPosts = shuffledPosts.slice(0, recommendCount);
+
+%>
 <div id="post">
     <%- partial('_components/post/post_header') %>
 
@@ -545,7 +568,8 @@
                         show: false,
                         text: 'QiuMonster世界第一！'
                     }
-                }
+                },
+                // randomPosts:randomPosts
             }) %>
             <!--            <div style="height: 300px;margin: 10px 0;padding: 10px;background-color:hotpink;border-radius: 4px;"></div>-->
             <!--            <div style="height: 300px;margin: 10px 0;padding: 10px;background-color:#59e05f;border-radius: 4px;"></div>-->

@@ -2,6 +2,44 @@
 const fs = require('fs');
 const path = require('path');
 
+
+// 主题 scripts/helpers/url-helper.js
+// 直接替换 Url_for 的函数
+hexo.extend.helper.register('my_url', function(path, customRoot) {
+
+    return my_url(path,customRoot);
+});
+function my_url(path, customRoot) {
+    // 步骤1：获取 Hexo 全局 root 配置（优先用自定义 root，无则用系统配置）
+    // 自动清理 root 格式：确保 root 以 / 开头且结尾，空值则为 /
+    let root = customRoot || hexo.config.root  || '/';
+    // console.log('root:',root)
+    root = root.replace(/^\/+/, '/').replace(/\/+$/, '/'); // 标准化 root 格式
+
+    // 步骤2：判空兜底，空值返回 root（首页）
+    if (!path || typeof path !== 'string') return root;
+
+    // 步骤3：自动清理路径中的多余 / 和首尾空格
+    let cleanPath = path.replace(/\/+/g, '/').trim();
+
+    // 步骤4：处理绝对路径（以 http/https 开头的链接，直接返回）
+    if (cleanPath.startsWith('http://') || cleanPath.startsWith('https://')) {
+        return cleanPath;
+    }
+
+    // 步骤5：剥离路径开头的 /，转为相对路径（避免和 root 拼接重复）
+    cleanPath = cleanPath.startsWith('/') ? cleanPath.slice(1) : cleanPath;
+
+    // 步骤6：拼接 root + 相对路径，最后清理多余 /（双重保险）
+    let finalUrl = (root + cleanPath).replace(/\/+/g, '/');
+
+    // 特殊处理：如果最终路径是 //，转为 /（root 是 / 且 path 为空时）
+    finalUrl = finalUrl === '//' ? '/' : finalUrl;
+
+    return finalUrl;
+}
+
+
 // 将字符串地址处理成 qiuhexo/ 的形式
 function format_sub_path(path) {
     // 1. 获取主题配置中的 sub_path，不存在则设为空字符串
@@ -82,7 +120,7 @@ function get_resources(type, ...sub_paths) {
 
     // 初始化图片路径数组
     const imagePaths = [];
-    let sub_path = format_sub_path(hexo.theme.config.sub_path);
+    // let sub_path = format_sub_path(hexo.theme.config.root);
     // console.log('sub_path', sub_path);
     // console.log('hexo.theme', hexo.theme);
     // console.log('hexo.theme.config', hexo.theme.config);
@@ -101,7 +139,8 @@ function get_resources(type, ...sub_paths) {
                 // 筛选图片文件（支持常见格式）
                 files.forEach(file => {
                     if (file.isFile() && check_images(file.name, type)) {
-                        imagePaths.push(sub_path + sub_paths[i] + '/' + file.name);
+                        // imagePaths.push(sub_path + sub_paths[i] + '/' + file.name);
+                        imagePaths.push(my_url(sub_paths[i] + '/' + file.name));
                     }
                 });
             }
@@ -123,8 +162,11 @@ hexo.extend.helper.register('getRandomImg', () => {
     // console.log(' hexo plugin example');
     // let siteImages = get_resources('image', 'img', 'imgs', 'image', 'images', 'image//bg', 'images//bg')
     const siteImages = get_resources('image', 'image//bg', 'images//bg')
+    // return siteImages.length > 0
+    //     ? '/' + siteImages[Math.floor(Math.random() * siteImages.length)]
+    //     : null;
     return siteImages.length > 0
-        ? '/' + siteImages[Math.floor(Math.random() * siteImages.length)]
+        ? siteImages[Math.floor(Math.random() * siteImages.length)]
         : null;
 })
 hexo.extend.filter.register('before_generate', function () {
@@ -167,7 +209,7 @@ hexo.extend.filter.register('before_generate', function () {
     const imagePaths = get_resources('image', 'image//bg', 'images//bg')
     //  const imagePaths = get_resources('image', 'img', 'imgs', 'image', 'images', 'image//bg', 'images//bg')
 
-    // console.log(imagePaths);
+    console.log(imagePaths);
     hexo.locals.set('siteImages', imagePaths);
     // D:\projects\qiublog-hexo\qiuhexo-template\themes\qiuhexo\source\images\bg
     // D:\projects\qiublog-hexo\qiuhexo-template\themes\qiuhexo\source//images//bg

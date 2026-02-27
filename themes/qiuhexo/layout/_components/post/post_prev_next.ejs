@@ -2,7 +2,10 @@
 <!--     上下文博客-->
 <div style="display: flex;flex-wrap: wrap;">
 
-    <% if (page.prev) { %>
+    <% if (page.prev) {
+        // console.log('page.prev.path:', page.prev.path, 'typeof:', typeof page.prev.path)
+
+    %>
 
         <div class="blog_history">
             <a class="blog_commend_a" href="<%= url_for(page.prev.path) %>" title="上一篇：<%= page.prev.title %>">

@@ -30,7 +30,7 @@
             <!--                        </div>-->
 
             <div class="hover_div" onmouseenter="hover(this)" onmouseleave="leave(this)">
-                <a href="<%= format_prefix_sub_path(theme.sub_path) %><%= theme.menu[key].url %>">
+                <a href="<%= my_url(theme.menu[key].url) %>">
                     <button class="ui button">
                         <%= theme.menu[key].title %>
                     </button>
@@ -41,7 +41,7 @@
                     <div class="qb_header_c_prop_div">
                         <div class="ui buttons vertical">
                             <% theme.menu[key].children.forEach(sub_menu=>{ %>
-                                <a href="<%= sub_menu.url %>" target="_blank">
+                                <a href="<%= my_url(sub_menu.url) %>" target="_blank">
                                     <div class="ui button header_collect_btn">
                                         <%= sub_menu.name %>
                                     </div>
@@ -91,12 +91,12 @@
 <div class="mobile-menu" id="mobileMenu">
     <% for (var key in theme.menu) { %>
         <div class="mobile-menu-item">
-            <a href="<%= format_prefix_sub_path(theme.sub_path) %><%= theme.menu[key].url %>"><%= theme.menu[key].title %></a>
+            <a href="<%= my_url(theme.menu[key].url )%>"><%= theme.menu[key].title %></a>
             <% if (theme.menu[key].children && theme.menu[key].children.length > 0) { %>
                 <div class="mobile-submenu" id="submenu-<%= key %>">
                     <% theme.menu[key].children.forEach(sub_menu=>{ %>
                         <div class="mobile-submenu-item">
-                            <a href="<%= sub_menu.url %>"><%= sub_menu.name %></a>
+                            <a href="<%= my_url(sub_menu.url) %>"><%= sub_menu.name %></a>
                         </div>
                     <% }) %>
                 </div>
